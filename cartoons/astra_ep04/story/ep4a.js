@@ -34,7 +34,7 @@ const B41 = { ren: { p: [-8.2, 0.2], a: 'stance', f: [-5.4, 1.4] }, el: { p: [-8
 const beamsR = (F, k) => { const p = F.joint('ren', 'torso'); p.y += 0.3; FX.beam(F, 'ba', LA4, p, k); FX.beam(F, 'bb', LB4, p, k); FX.beam(F, 'bc', LC4, p, k); };
 const fx41 = (F, lt) => { beamsR(F, 0.55); FX.sol(F, lt, 0.8); };
 const BX41 = Object.assign({}, B41, { mira: { p: [-12.6, -1.8], a: 'idle', f: E }, jax: { p: [-13.8, 1.4], a: 'idle', f: E }, theo: { p: [-12.2, 2.6], a: 'idle', f: E, R: 'pole' } });
-const S41 = { bnd: [-60, 100, -5.3, 5.3], fx: fx41, shot: { st: { dust: 1, street: 0.15 }, Lk: 0.7, m: 'villain' } };
+const S41 = { bnd: [-60, 100, -3.4, 4.2], fx: fx41, shot: { st: { dust: 1, street: 0.15 }, Lk: 0.7, m: 'villain' } };
 const R41 = DLG(B41, [
   ['ren', 'ผมไม่เคยยืมอะไรจากคุณเลยครับ', 'sol', { d: 1.5, fov: 28 }],
   ['sol', 'เจ้าไม่ได้ยืม เจ้าเกิดมาแล้วทิ้งภาระไว้ให้คนอื่นแบก', 'ren', { d: 1.6, fov: 28 }],
