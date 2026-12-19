@@ -16,6 +16,8 @@ function buildTimeline() {
     let c0 = 0, c1 = sh.d;
     if (sh.cut) { c0 = sh.cut[0]; c1 = sh.cut[1]; }
     else if (TRIM && !sh.keep) { if (sh.subs.length) { c0 = Math.max(0, sh.subs[0].at - (sh.lead == null ? 0.45 : sh.lead)); c1 = pe + (sh.tail == null ? 0.45 : sh.tail); } else if (sh.d > 4.5) c1 = 4.5 + (sh.d - 4.5) * 0.3; }
+    if (TRIM && sh.keep && !sh.cut && sh.subs.length && pe + 0.45 > c1) c1 = pe + 0.45; /* keep shots must not cut off their dialogue */
+    if (TRIM && typeof HOLD_EXTRA !== 'undefined' && !sh.subs.length && !sh.still && !sh.cut) c1 += HOLD_EXTRA; /* extra breathing room on silent shots */
     sh.c0 = c0; sh.c1 = c1; sh.len = c1 - c0; t += sh.len; shots.push(sh); }); sc.end = t; });
   TL = { shots, total: t }; return TL;
 }
