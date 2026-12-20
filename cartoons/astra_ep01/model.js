@@ -141,6 +141,7 @@ function buildHuman(d) {
     torso.add(at(P(capeGeo(0.17, 0.25, 0.26, 0, TAU, 0.03, 12), 0x1a1a20, O({ side: THREE.DoubleSide })), 0, -0.1, 0, [1, 1, 0.8]));
     if (!simple) { const ck = new THREE.Group(); ck.position.set(0, 0.5, -0.1); torso.add(ck); J.cloak = ck; ck.add(at(P(capeGeo(0.24, 0.5, 1.25, Math.PI * 0.55, Math.PI * 0.9, 0.1), d.cloak, O({ side: THREE.DoubleSide })), 0, -0.6, 0.1)); }
   } else { torso.add(at(P(capeGeo(waist * 1.1, hipw * 1.5, 0.22, 0, TAU, 0.02, 12), d.top, O({ side: THREE.DoubleSide })), 0, 0.02, 0, [1, 1, 0.75])); if (d.mark) torso.add(at(P(lathe([[waist * 1.08, 0.2], [sw * 0.95, 0.36], [sw * 1.04, 0.45]], 12), 0x6a4a30, O()), 0, 0, 0, [1, 1, 0.7])); }
+  if (d.extra) d.extra({ root, J, torso, head, hip, d, tall });
   root.scale.setScalar(d.scale || 1);
   return { g: root, J, d, hipY, props: {} };
 }
