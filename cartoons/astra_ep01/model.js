@@ -32,15 +32,12 @@ function buildHuman(d) {
     for (const s of [-1, 1]) { const hg = new THREE.Group(); hg.position.set(s * 0.14, 0.26, 0); hg.rotation.z = -s * 0.75; hg.add(at(P(strandGeo(simple ? 0.2 : 0.32, 0.05, 0.5), 0x3a0c10, { ol: 0.01 }), 0, 0, 0)); hg.children[0].rotation.y = s > 0 ? Math.PI / 2 : -Math.PI / 2; head.add(hg); }
     head.add(at(P(BOX(0.035, 0.14, 0.34), 0x3a0c10, { olS: 1.08 }), 0, 0.33, -0.02));
   } else if (d.hs === 'crown') {
-    const RX = (m, v) => (m.rotation.x = v, m), RZ = (m, v) => (m.rotation.z = v, m); const SIL = 0x555c6c, RED = 0x5e0a14, BLK = 0x0c0a10, MET = 0x3d4250, DRK = 0x14131a;
-    head.add(at(P(HEADGEO, MET, { ol: 0.013 }), 0, 0.15, 0.004, [1.05, 1.02, 1.06]));
+    const RX = (m, v) => (m.rotation.x = v, m), RZ = (m, v) => (m.rotation.z = v, m); const SIL = 0x555c6c, RED = 0x5e0a14, BLK = 0x0c0a10;
+    head.add(at(P(HEADGEO, 0x020204, { ol: 0.013 }), 0, 0.15, 0.004, [1.05, 1.02, 1.06]));
     head.add(RX(at(P(new THREE.SphereGeometry(0.182, 18, 10, 0, TAU, 0, Math.PI * 0.46), BLK, { ol: 0.013 }), 0, 0.165, -0.02, [1, 1.1, 1.06]), -0.3));
     for (const s of [-1, 1]) {
-      head.add(RZ(at(P(BOX(0.085, 0.014, 0.04), DRK, { ol: 0.004 }), s * 0.056, 0.172, 0.14), -s * 0.3));
-      const e = new THREE.Mesh(SPH(0.03, 8, 6), s > 0 ? eyeMat : eyeMatR); at(e, s * 0.058, 0.142, 0.15, [1.9, 0.26, 0.4]); e.rotation.z = s * 0.26; head.add(e);
-            for (const k of [0, 1]) head.add(at(P(BOX(0.008, 0.04, 0.02), DRK, { ol: 0 }), s * (0.018 + k * 0.02), 0.04, 0.136)); }
-    head.add(at(P(BOX(0.024, 0.075, 0.034), SIL, { ol: 0.005 }), 0, 0.105, 0.15));
-    head.add(at(P(BOX(0.012, 0.045, 0.02), DRK, { ol: 0 }), 0, 0.04, 0.138));
+      const e = new THREE.Mesh(SPH(0.03, 8, 6), s > 0 ? eyeMat : eyeMatR); at(e, s * 0.058, 0.138, 0.152, [2.0, 0.42, 0.4]); e.rotation.z = s * 0.3; head.add(e);
+      const gl = new THREE.Mesh(new THREE.CircleGeometry(0.06, 14), new THREE.MeshBasicMaterial({ color: 0xff1020, transparent: true, opacity: 0.12, depthWrite: false })); at(gl, s * 0.066, 0.138, 0.158, [1.05, 0.5, 1]); gl.rotation.z = s * 0.3; head.add(gl); }
     const band = P(CYL(0.172, 0.176, 0.04, 16, true), SIL, { ol: 0.006, side: THREE.DoubleSide }); at(band, 0, 0.275, -0.01, [1, 1, 1.05]); head.add(band);
     const tips = [[0, 0.17, 0.15], [-0.07, 0.1, 0.12], [0.07, 0.1, 0.12], [-0.13, -0.06, 0.085], [0.13, -0.06, 0.085], [-0.17, -0.12, 0.06], [0.17, -0.12, 0.06]];
     tips.forEach(([x, h, tl], i) => { const m = P(CONE(0.03, 0.17 + h, 5), i % 2 ? SIL : BLK, { ol: 0.007 }); at(m, x, 0.29 + (0.17 + h) / 2 - 0.02, -0.01 - Math.abs(x) * 0.15); m.rotation.z = -x * 1.5; head.add(m); });
