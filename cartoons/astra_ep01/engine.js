@@ -87,7 +87,7 @@ const CASTDEF = {
   kid: { name: 'เด็กชาย', skin: 0xf0c4a0, hair: 0x5a3a22, hs: 'messy', top: 0x3f6a3a, pants: 0x4a3a2a, boots: 0x3a2a1e, eye: 0x2b1d14, scale: 0.68 },
   man: { name: 'ชาวบ้าน', skin: 0xd9a988, hair: 0x3b2a1e, hs: 'short', top: 0xb89a6a, pants: 0x3e4a5a, boots: 0x3a2a1e, eye: 0x2b1d14, mark: 1, scale: 1.05 },
   mom: { name: 'แม่', skin: 0xf3d2bd, hair: 0x15101a, hs: 'longdark', top: 0xe8ecf5, pants: 0xe8ecf5, boots: 0xd0d4dd, cloth: 'robe', cloak: 0xc7cfe0, eye: 0x6a1a10, iris: 0xb8503a, female: 1 },
-  king: { name: 'ราชันเงา', skin: 0x0a0608, hair: 0x050406, hs: 'hood', top: 0x0b0a0e, pants: 0x0b0a0e, boots: 0x060508, cloth: 'robe', cloak: 0x0d0b10, eye: 0xff1010, scale: 1.45 },
+  king: { name: 'ราชันเงา', skin: 0x0a0608, hair: 0x050406, hs: 'crown', top: 0x0e0c12, pants: 0x0e0c12, boots: 0x0a0910, cloth: 'kingplate', cloak: 0x0d0b12, eye: 0xff1822, scale: 1.45 },
 };
 const VILLAGER_COLORS = [[0x8a5a3a, 0x3a3a4a], [0x6a7a4a, 0x4a3a2a], [0x9a6a5a, 0x2e3a4a], [0x5a6a8a, 0x3a2e24], [0xa08050, 0x3a3030], [0x7a4a5a, 0x2a2a34]];
 function soldierDef(i) { return { name: 'ทหารเงา', skin: 0x111, hair: 0x101014, hs: 'helm', top: 0x141418, pants: 0x101014, boots: 0x0a0a0c, cloth: 'armor', cloak: 0x2a0608, eye: 0xff1a1a, scale: 1.05 + hash(i) * 0.08, simple: 1 }; }

@@ -31,6 +31,21 @@ function buildHuman(d) {
     head.add(at(P(BOX(0.2, 0.2, 0.08), 0x1e1e26, { olS: 1.06 }), 0, 0.1, 0.13)); head.add(at(new THREE.Mesh(BOX(0.25, 0.034, 0.05), basic(0xff1a10)), 0, 0.165, 0.165)); head.add(at(new THREE.Mesh(BOX(0.012, 0.09, 0.04), basic(0x8a0a0a)), 0, 0.09, 0.175));
     for (const s of [-1, 1]) { const hg = new THREE.Group(); hg.position.set(s * 0.14, 0.26, 0); hg.rotation.z = -s * 0.75; hg.add(at(P(strandGeo(simple ? 0.2 : 0.32, 0.05, 0.5), 0x3a0c10, { ol: 0.01 }), 0, 0, 0)); hg.children[0].rotation.y = s > 0 ? Math.PI / 2 : -Math.PI / 2; head.add(hg); }
     head.add(at(P(BOX(0.035, 0.14, 0.34), 0x3a0c10, { olS: 1.08 }), 0, 0.33, -0.02));
+  } else if (d.hs === 'crown') {
+    const RX = (m, v) => (m.rotation.x = v, m), RZ = (m, v) => (m.rotation.z = v, m); const SIL = 0x555c6c, RED = 0x5e0a14, BLK = 0x0c0a10;
+    head.add(at(P(SPH(0.165, 16, 14), 0x2c2226, { ol: 0.012 }), 0, 0.15, 0, [1, 1.07, 1]));
+    head.add(RX(at(P(new THREE.SphereGeometry(0.181, 18, 10, 0, TAU, 0, Math.PI * 0.5), BLK, { ol: 0.013 }), 0, 0.155, -0.02, [1, 1.1, 1.06]), -0.22));
+    head.add(at(P(new THREE.SphereGeometry(0.176, 16, 10, 0, TAU, Math.PI * 0.64, Math.PI * 0.36), BLK, { ol: 0.013, side: THREE.DoubleSide }), 0, 0.15, 0.005, [0.98, 1.06, 1.02]));
+    head.add(at(P(BOX(0.022, 0.1, 0.03), SIL, { ol: 0.006 }), 0, 0.095, 0.172));
+    for (const s of [-1, 1]) { head.add(RZ(at(P(BOX(0.012, 0.075, 0.03), SIL, { ol: 0.004 }), s * 0.05, 0.075, 0.158), s * 0.35));
+      const e = new THREE.Mesh(SPH(0.03, 8, 6), s > 0 ? eyeMat : eyeMatR); at(e, s * 0.065, 0.135, 0.158, [1.9, 0.5, 0.5]); e.rotation.z = -s * 0.28; head.add(e);
+      head.add(RZ(at(P(BOX(0.075, 0.016, 0.03), BLK, { ol: 0.005 }), s * 0.066, 0.168, 0.158), -s * 0.3));
+      head.add(at(P(BOX(0.04, 0.2, 0.05), BLK, { ol: 0.01 }), s * 0.17, 0.12, -0.02)); }
+    const band = P(CYL(0.172, 0.176, 0.04, 16, true), SIL, { ol: 0.006, side: THREE.DoubleSide }); at(band, 0, 0.275, -0.01, [1, 1, 1.05]); head.add(band);
+    const tips = [[0, 0.17, 0.15], [-0.07, 0.1, 0.12], [0.07, 0.1, 0.12], [-0.13, -0.06, 0.085], [0.13, -0.06, 0.085], [-0.17, -0.12, 0.06], [0.17, -0.12, 0.06]];
+    tips.forEach(([x, h, tl], i) => { const m = P(CONE(0.03, 0.17 + h, 5), i % 2 ? SIL : BLK, { ol: 0.007 }); at(m, x, 0.29 + (0.17 + h) / 2 - 0.02, -0.01 - Math.abs(x) * 0.15); m.rotation.z = -x * 1.5; head.add(m); });
+    head.add(at(new THREE.Mesh(SPH(0.02, 8, 6), basic(0xff2030)), 0, 0.3, 0.165, [1, 1.4, 0.7]));
+    const hl = new THREE.Group(); hl.position.set(0, 0.0, -0.05); head.add(hl); hl.add(at(P(CYL(0.12, 0.2, 0.16, 14, true, Math.PI * 0.55, Math.PI * 0.9), RED, { ol: 0.008, side: THREE.DoubleSide }), 0, 0.05, -0.1, [1, 1, 0.85]));
   } else if (hood) {
     head.add(at(P(SPH(0.165, 16, 14), d.skin, { ol: 0.012 }), 0, 0.15, 0, [1, 1.07, 1])); head.add(at(P(SPH(0.21, 14, 10), d.cloak, { ol: 0.015 }), 0, 0.17, -0.03, [1, 1.15, 1.05])); head.add(at(P(CONE(0.17, 0.3, 10), d.cloak, { ol: 0.012 }), 0, 0.38, -0.05)); head.add(at(new THREE.Mesh(BOX(0.25, 0.18, 0.02), basic(0x000000)), 0, 0.13, 0.16));
     for (const s of [-1, 1]) { const e = new THREE.Mesh(SPH(0.026, 8, 6), s > 0 ? eyeMat : eyeMatR); at(e, s * 0.06, 0.15, 0.18, [1.6, 0.6, 0.6]); head.add(e); }
@@ -107,6 +122,23 @@ function buildHuman(d) {
   } else if (cloth === 'robe') {
     const sk = new THREE.Group(); sk.position.y = 0.1; torso.add(sk); J.skirt = sk; sk.add(at(P(lathe([[waist * 1.05, 0], [0.2, -0.3], [0.3, -0.86 * tall], [0.31, -0.9 * tall]], 16), d.cloak, O({ side: THREE.DoubleSide })), 0, 0, 0, [1, 1, 0.85]));
     if (!hood) torso.add(at(P(capeGeo(0.17, 0.27, 0.3, 0, TAU, 0.03), C(d.cloak).multiplyScalar(0.8).getHex(), O({ side: THREE.DoubleSide })), 0, 0.36, 0));
+  } else if (cloth === 'kingplate') {
+    const RZ = (m, v) => (m.rotation.z = v, m), RX = (m, v) => (m.rotation.x = v, m); const SIL = 0x555c6c, RED = 0x5e0a14, BLK = 0x0c0a10;
+    torso.add(at(P(lathe([[0.12, 0.14], [0.19, 0.3], [0.205, 0.44], [0.11, 0.5]], 14), 0x16141c, O({ emis: 0x060408 })), 0, 0, 0.01, [1, 1, 0.78]));
+    for (const y of [0.12, 0.2]) torso.add(at(P(CYL(0.145, 0.15, 0.045, 14), 0x101016, { ol: 0.008 }), 0, y, 0, [1, 1, 0.74]));
+    torso.add(at(new THREE.Mesh(BOX(0.016, 0.34, 0.012), basic(SIL)), 0, 0.3, 0.158)); 
+    torso.add(at(new THREE.Mesh(SPH(0.028, 10, 8), basic(0xff2030)), 0, 0.33, 0.165, [1, 1.3, 0.6]));
+    torso.add(at(P(CYL(0.15, 0.155, 0.03, 14), SIL, { ol: 0.006 }), 0, 0.075, 0, [1, 1, 0.74]));
+    for (const s of [-1, 1]) { const pd = new THREE.Group(); pd.position.set(s * 0.215, 0.47, 0); torso.add(pd);
+      pd.add(at(P(SPH(0.105, 12, 8), 0x14121a, { ol: 0.012 }), 0, 0, 0, [1.2, 0.72, 1.2])); pd.add(RX(at(new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.008, 4, 18), basic(SIL)), 0, -0.02, 0), Math.PI / 2));
+      for (const k of [-1, 0, 1]) { const sp = P(CONE(0.02, 0.12 - Math.abs(k) * 0.03, 5), SIL, { ol: 0.007 }); at(sp, s * (0.07 + Math.abs(k) * 0.01), 0.06 + (0.12 - Math.abs(k) * 0.03) * 0.4, k * 0.06); sp.rotation.z = -s * (0.45 + Math.abs(k) * 0.15); pd.add(sp); } }
+    const sk = new THREE.Group(); sk.position.y = 0.1; torso.add(sk); J.skirt = sk;
+    sk.add(at(P(lathe([[waist * 1.05, 0], [0.2, -0.22], [0.27, -0.56], [0.28, -0.6]], 16), 0x0e0c12, O({ side: THREE.DoubleSide })), 0, 0, 0, [1, 1, 0.85]));
+    sk.add(at(P(lathe([[0.275, -0.57], [0.285, -0.62]], 16), RED, { ol: 0, side: THREE.DoubleSide }), 0, 0, 0, [1, 1, 0.85]));
+    const ck = new THREE.Group(); ck.position.set(0, 0.5, -0.08); torso.add(ck); J.cloak = ck;
+    ck.add(at(P(capeGeo(0.24, 0.52, 1.5, Math.PI * 0.55, Math.PI * 0.9, 0.1), 0x0d0b12, O({ side: THREE.DoubleSide })), 0, -0.72, 0.1));
+    ck.add(at(P(capeGeo(0.235, 0.5, 1.46, Math.PI * 0.56, Math.PI * 0.88, 0.1), RED, { ol: 0, side: THREE.DoubleSide }), 0, -0.72, 0.11));
+    ck.add(at(P(capeGeo(0.17, 0.22, 0.24, Math.PI * 0.3, Math.PI * 1.4, 0.03, 14), 0x1a1620, O({ side: THREE.DoubleSide })), 0, 0.12, 0.06));
   } else if (cloth === 'armor') {
     torso.add(at(P(lathe([[0.13, 0.16], [0.2, 0.3], [0.215, 0.44], [0.12, 0.5]], 14), 0x1c1c24, O({ emis: 0x100000 })), 0, 0, 0.01, [1, 1, 0.75])); torso.add(at(new THREE.Mesh(BOX(0.03, 0.3, 0.02), basic(0xb0101a)), 0, 0.32, 0.165)); for (const y of [0.18, 0.1]) torso.add(at(P(CYL(0.16, 0.165, 0.06, 12), 0x24242c, { ol: 0 }), 0, y, 0, [1, 1, 0.72]));
     torso.add(at(P(capeGeo(0.17, 0.25, 0.26, 0, TAU, 0.03, 12), 0x1a1a20, O({ side: THREE.DoubleSide })), 0, -0.1, 0, [1, 1, 0.8]));
