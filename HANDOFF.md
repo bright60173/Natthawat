@@ -115,3 +115,9 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - Film v2 (owner disliked the side-on look of v1): `film/anim3d.js` = full-body IK figures moving freely in 3D, sword arcs, hard-edged effects; `film/film2.js` = choreography, cameras, time warp; `render2.js` draws 60 fps (last argument: tick list, `audio`, or `check` for motion jumps/NaN).
 - Episode 2 (`film/ep2.js`, run `EP=ep2 node render2.js ...`): 35 m giants, arena in pieces, thousand blades (`Cloud`), planet and black hole cut in two, teaser of กาลสูญ for episode 3. `Act(i, null, size)` makes a giant.
 - `film/cine.js` (use `EP=cine,ep2`): light shafts, streaks, camera motion blur, per-scene grading keys, nebula sky, fire/shell/helix/wave effects; `hold()` in ep2 = bullet-time orbit.
+
+### หนังสู้ ตอน 3 (จบ) `fight/film/ep3.js`
+- เซ็นริ + เอสเทอร์ (อาจารย์พลังเวลา ไม่แก่ ไม่มีเครา อาวุธคือลูกบาศก์เวลา 8 ชิ้น) สู้กาลสูญ จบแบบชนะแต่เซ็นริเสียสละ เหลือดาบปักไว้
+- เรนเดอร์: `EP=cine,ep3 THREE=... node render2.js <out> <worker> <workers> 1920 1080`
+- เจ้าของบอกว่าเอฟเฟกต์ตอน 2 "รกไปนิดนึง" ตอน 3 จึงลดแสงแฟลร์/ชั้นเอฟเฟกต์ (`CINE.gk`, ฟังก์ชัน `HIT`)
+- `FILM.frz` = หยุดเวลาเอฟเฟกต์, `act.frz` = หยุดตัวละคร, `act.wt` = ย้อนเวลาตัวละคร
