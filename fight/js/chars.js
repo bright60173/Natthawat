@@ -96,6 +96,24 @@ const CHARS = [
       b.pair(plate([[-.1, 0], [.12, .02], [.24, .2], [.06, .1], [-.08, .1]], .05, .016), bone, 'a', [.02, .03, .05], [0, 25, 0], [1.1, 1.1, 1]).pair(shell(.13, 0, 360, 0, 85), bone, 'a', [.02, .01, 0], [0, 0, -28]).pair(plate([[-.05, .13], [.05, .13], [.03, -.16], [-.03, -.16]], .04), bone, 'e', [.02, -.16, .03]).pair(plate([[-.055, .16], [.055, .16], [.03, -.18], [-.03, -.18]], .03), bone, 'k', [0, -.17, .06]);
       for (let i = 0; i < 3; i++) b.pair(cone(.013, .13, 5), bone, 'h', [-.03 + i * .03, -.15, .04], [160, 0, 0]);
       for (let i = -2; i <= 2; i++) rig.ribbons.push({ bone: 'chest', at: [i * .075, .16, -.12], n: 10, len: .15, w0: .05, w1: .085, c: 0x17131c, c2: 0x5b2a66, curve: .3 });
+    } },
+  { id: 'mani', name: 'มณีกาฬ', title: 'ราชันผลึกดำ', boss: 1, col: '#1f62d6', rim: 0x9fd8ff, fx: 0x2c86ff, stance: 'st_boss', win: 'win_c', hp: 300, spd: .86, pow: 1.1, stats: [10, 5, 10],
+    quote: 'แสงของเจ้า จะเป็นผลึกชิ้นต่อไปของข้า', sp: ['ลำแสงฝ่ามือ', 'ฝนผลึก', 'ระเบิดแก่นดารา'], ult: 'แสงดับนิรันดร์', kit: ['ray', 'rain', 'nova'],
+    body: { s: 1.22, sh: .25, hip: .11, ua: .33, fa: .33, th: .45, sn: .46, to: 1.02 },
+    build(b, rig) {
+      const ob = { c: 0x141b33, r: .16, m: .55 }, cu = { c: 0xd0733a, r: .28, m: .95 }, ice = { c: 0x9fdcff, r: .08, m: .3, e: .35 }, gl = { c: 0x4fb4ff, e: 2.6 }, oc = new THREE.OctahedronGeometry(.1);
+      b.torso(ob, 1.26, .84, 1, 1.12).arms(ob, ob, 1.12, 1.2).legs(ob, ob, 1.12, 1.05).fists(ob, 1.25).feet(cu, 1.15);
+      // faceless prism head with a crown of uneven crystals
+      b.add(oc, ob, 'head', [0, .1, .01], [0, 45, 0], [1.05, 1.75, 1.15]).add(oc, gl, 'head', [0, .1, .075], [0, 0, 0], [.2, 1.05, .55]);
+      [[0, .3, 0, 1.9], [.08, .26, -22, 1.4], [-.08, .26, 22, 1.5], [.14, .19, -46, 1.1], [-.14, .19, 46, 1]].forEach(([x, y, r, h]) => b.add(oc, ice, 'head', [x, y, -.03], [-10, 0, r], [.32, h, .32]));
+      b.add(oc, gl, 'chest', [0, .06, .13], [0, 0, 0], [.75, 1.05, .6]); for (let i = 0; i < 6; i++) b.add(oc, cu, 'chest', [Math.sin(i * 1.047) * .12, .06 + Math.cos(i * 1.047) * .13, .13], [0, 0, -i * 60], [.22, .6, .3]);
+      for (const [x, y, r, h] of [[.05, .09, -28, 2.4], [.13, .06, -52, 2], [.17, 0, -78, 1.5]]) b.pair(oc, ice, 'a', [x, y, 0], [0, 0, r], [.5, h, .5]);
+      b.pair(oc, ob, 'a', [.02, .02, 0], [0, 0, -20], [1.6, 1.3, 1.6]).pair(oc, ice, 'e', [.05, -.1, -.03], [30, 0, -14], [.4, 1.7, .4]).pair(tor(.075, .02, 360, 6), cu, 'e', [0, -.26, 0], [90, 0, 0]).pair(oc, gl, 'h', [0, -.07, .06], [0, 0, 0], [.4, .4, .4]);
+      b.add(tor(.17, .03, 360, 8), cu, 'hips', [0, .02, 0], [90, 0, 0], [1, .8, 1]); for (const x of [-.09, 0, .09]) b.add(oc, x ? ob : ice, 'hips', [x, -.14, .13], [6, 0, x * 90], [.5, 1.9 - Math.abs(x) * 5, .3]);
+      b.pair(oc, ob, 'k', [0, 0, .04], [0, 0, 0], [.75, 1.1, .7]).pair(oc, ice, 'k', [.03, -.16, .04], [-8, 0, -4], [.4, 1.5, .4]).pair(oc, ob, 't', [.05, -.16, .04], [0, 0, 6], [.9, 1.8, .9]);
+      // floating shards behind the back
+      const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x8fd0ff, roughness: .08, metalness: .3, emissive: 0x1a58b0, emissiveIntensity: .8, flatShading: true });
+      for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, s = new THREE.Mesh(oc, m); s.position.set(Math.sin(a) * .56, Math.cos(a) * .56, 0); s.rotation.z = -a; s.scale.set(.42, 1.5 + (i % 2) * .7, .42); g.add(s); } g.position.set(0, .14, -.3); rig.extras.push({ bone: 'chest', obj: g }); rig.halo = g;
     } }
 ];
 
@@ -116,6 +134,9 @@ const BASE = {
   TH: mv('palm_w', 'grab_h', 6, 3, 24, 20, .98, .3, 2, { grab: 1 })
 };
 const KIT = {
+  ray: mv('palm_w', 'palm_h', 26, 44, 26, 4, 16, .45, 1.15, { ray: 1, multi: 7, kb: .035, stun: 18, big: 1, endLift: .13 }),
+  rain: mv('raise', 'raise', 22, 40, 14, 9, 0, 0, 0, { proj: { v: 0, r: .24, n: 6, gap: 7, sky: 1, big: 1 } }),
+  nova: mv('curl', 'spread', 48, 5, 34, 30, 3.3, 0, 3.4, { kb: .34, lift: .19, big: 1, area: 1, nova: 1, armor: 3 }),
   orb: mv('palm_w', 'palm_h', 15, 2, 20, 10, 0, 0, 0, { proj: { v: .15, r: .2, n: 1 } }),
   rock: mv('smash_w', 'smash_h', 22, 2, 22, 18, 0, 0, 0, { proj: { v: .14, r: .3, n: 1, vy: .05, g: .0035, big: 1 } }),
   fist: mv('cross_w', 'cross_h', 14, 2, 24, 14, 0, 0, 0, { proj: { v: .22, r: .22, n: 1, big: 1 } }),

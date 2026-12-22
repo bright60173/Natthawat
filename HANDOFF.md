@@ -106,3 +106,5 @@ original cast of 6. The owner asked for Avengers: Doomsday characters and Doctor
 original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars.js` (cast, moves),
 `world.js` (stages, effects), `audio.js` (synth sound), `game.js` (rules, AI, camera, UI),
 `voice/` (ElevenLabs announcer, Liam). `G.bot=1` makes the computer play both sides for testing.
+- Challenge boss "มณีกาฬ" (original; hand beam, crystal rain, nova) is `CHARS[6]`, only reachable from "ท้าบอสมณีกาฬ". Each character has 3 skill buttons with cooldowns (`CD` in `game.js`).
+- Published page: https://claude.ai/artifact/MhbcUWYCtKtLSPkACniYd3 (update that same link).
