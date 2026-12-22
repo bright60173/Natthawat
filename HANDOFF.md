@@ -108,3 +108,4 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 `voice/` (ElevenLabs announcer, Liam). `G.bot=1` makes the computer play both sides for testing.
 - Challenge boss "มณีกาฬ" (original; hand beam, crystal rain, nova) is `CHARS[6]`, only reachable from "ท้าบอสมณีกาฬ". Each character has 3 skill buttons with cooldowns (`CD` in `game.js`).
 - Published page: https://claude.ai/artifact/MhbcUWYCtKtLSPkACniYd3 (update that same link).
+- Skill traits per character are in `trait()` / `start()` in `game.js`; challenge boss has 5 skills, with phase-2 versions named `<skill>2` in `KIT`.

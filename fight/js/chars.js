@@ -3,7 +3,7 @@
 const box = (x, y, z) => new THREE.BoxGeometry(x, y, z), cyl = (a, b, h, s = 16) => new THREE.CylinderGeometry(a, b, h, s), tor = (r, t, arc = 360, s = 32) => new THREE.TorusGeometry(r, t, 8, s, arc * D2R), cone = (r, h, s = 10) => new THREE.ConeGeometry(r, h, s), sph = (r, a = 16, b = 12) => new THREE.SphereGeometry(r, a, b);
 const eyes = (b, c, y = .1, x = .034, z = .1, w = .036, h = .011, tilt = 14) => { b.add(box(w, h, .02), { c, e: 3 }, 'head', [x, y, z], [0, 18, tilt]); b.add(box(w, h, .02), { c, e: 3 }, 'head', [-x, y, z], [0, -18, -tilt]); };
 const CHARS = [
-  { id: 'mek', name: 'เมขลา', title: 'เทพีสายฟ้า', col: '#2fb6c9', rim: 0x7fe9ff, fx: 0x6fe3ff, stance: 'st_light', win: 'win_a', hp: 190, spd: 1.12, pow: .95, stats: [6, 9, 7],
+  { id: 'mek', tn: 'ประจุสายฟ้า', td: 'สกิลโดนครบ 3 ครั้ง ฟ้าผ่าซ้ำทันที', name: 'เมขลา', title: 'เทพีสายฟ้า', col: '#2fb6c9', rim: 0x7fe9ff, fx: 0x6fe3ff, stance: 'st_light', win: 'win_a', hp: 190, spd: 1.12, pow: .95, stats: [6, 9, 7],
     quote: 'ฟ้าแตกได้ แต่ฟ้าของข้าไม่ยอมดับ', sp: ['ลูกแก้วอสนี', 'สายฟ้าพุ่ง', 'พายุหมุนขึ้นฟ้า'], ult: 'ฟ้าผ่าหมื่นสาย', kit: ['orb', 'rush', 'rise'],
     body: { s: .98, sh: .172, ua: .28, fa: .255, th: .47, sn: .46 },
     build(b, rig) {
@@ -21,7 +21,7 @@ const CHARS = [
       rig.ribbons.push({ bone: 'head', at: [0, .15, -.11], n: 9, len: .085, w0: .05, w1: .03, c: 0x16202e, c2: 0x2a9db3, tip: 1, curve: .8 });
       for (const k of [-1, 1]) rig.ribbons.push({ bone: 'chest', at: [k * .15, .15, -.08], n: 10, len: .1, w0: .03, w1: .045, c: 0xe9f7f5, c2: 0x59d5e6, g: .5, tip: 1 });
     } },
-  { id: 'khem', name: 'เข็ม', title: 'ช่างเกราะไร้เทียมทาน', col: '#e7b21c', rim: 0xffe08a, fx: 0xffc23c, stance: 'st', win: 'win_c', hp: 200, spd: 1, pow: 1.02, stats: [7, 7, 8],
+  { id: 'khem', tn: 'เตาร้อน', td: 'ใช้สกิลครบ 3 ครั้ง ครั้งที่ 3 แรงขึ้นและระเบิด', name: 'เข็ม', title: 'ช่างเกราะไร้เทียมทาน', col: '#e7b21c', rim: 0xffe08a, fx: 0xffc23c, stance: 'st', win: 'win_c', hp: 200, spd: 1, pow: 1.02, stats: [7, 7, 8],
     quote: 'โลกพังเหรอ ขอเวลาซ่อมแป๊บ', sp: ['หมัดจรวด', 'หมัดสว่าน', 'ไอพ่นกระแทก'], ult: 'เปิดเตาปฏิกรณ์', kit: ['fist', 'drill', 'burst'],
     body: { s: 1, sh: .2, ua: .29, fa: .27 },
     build(b, rig) {
@@ -42,7 +42,7 @@ const CHARS = [
       rig.ribbons.push({ bone: 'chest', at: [.05, .17, -.07], n: 8, len: .09, w0: .05, w1: .04, c: 0xb8331f, c2: 0x7c1a12 }, { bone: 'chest', at: [-.03, .17, -.07], n: 6, len: .09, w0: .045, w1: .035, c: 0xb8331f, c2: 0x7c1a12 });
       b.add(tor(.085, .034), { c: 0xb8331f, r: .85 }, 'chest', [0, .175, .005], [84, 0, 0]);
     } },
-  { id: 'phu', name: 'ภูผา', title: 'ขุนเขาเดินได้', col: '#5f8f4e', rim: 0xc7e8a0, fx: 0x9be36a, stance: 'st_heavy', win: 'win_c', hp: 245, spd: .82, pow: 1.2, stats: [10, 4, 10],
+  { id: 'phu', tn: 'เกราะศิลา', td: 'ใช้สกิลได้เกราะหิน 1 ชั้น รับการโจมตีแทน', name: 'ภูผา', title: 'ขุนเขาเดินได้', col: '#5f8f4e', rim: 0xc7e8a0, fx: 0x9be36a, stance: 'st_heavy', win: 'win_c', hp: 245, spd: .82, pow: 1.2, stats: [10, 4, 10],
     quote: 'ภูเขาไม่เคยก้มหัวให้ฟ้า', sp: ['ขว้างศิลา', 'ชนถล่มเขา', 'เสาหินผุด'], ult: 'ถล่มปฐพี', kit: ['rock', 'ram', 'spike'],
     body: { s: 1.09, sh: .27, hip: .125, ua: .3, fa: .3, th: .41, sn: .4, to: 1.05 },
     build(b, rig) {
@@ -57,7 +57,7 @@ const CHARS = [
       for (const k of [-1, 1]) for (let i = 0; i < 3; i++) b.add(cone(.028, .15 - i * .02, 5), gl, 'chest', [k * (.09 + i * .07), .25 - i * .02, -.13], [-26, 0, -k * (14 + i * 18)]);
       rig.ribbons.push({ bone: 'hips', at: [0, .0, .16], n: 4, len: .09, w0: .1, w1: .07, c: 0x5b4229, c2: 0x35251a, out: [0, 0, 1], free: 1 });
     } },
-  { id: 'tawan', name: 'ตะวัน', title: 'นักพรตสุริยะ', col: '#ee6a1f', rim: 0xffc089, fx: 0xff8a2e, stance: 'st_monk', win: 'win_b', hp: 200, spd: 1.04, pow: 1.04, stats: [7, 8, 8],
+  { id: 'tawan', tn: 'เพลิงติดตัว', td: 'สกิลที่โดนทำให้ศัตรูไหม้ต่อ 3 วินาที', name: 'ตะวัน', title: 'นักพรตสุริยะ', col: '#ee6a1f', rim: 0xffc089, fx: 0xff8a2e, stance: 'st_monk', win: 'win_b', hp: 200, spd: 1.04, pow: 1.04, stats: [7, 8, 8],
     quote: 'ตราบที่ข้ายืนอยู่ รุ่งเช้ายังมา', sp: ['จานสุริยะ', 'เข่าเพลิงเหิน', 'อรุณทะยาน'], ult: 'ดวงอาทิตย์ดวงสุดท้าย', kit: ['disc', 'knee', 'dragon'],
     body: { s: 1.01, sh: .2 },
     build(b, rig) {
@@ -71,7 +71,7 @@ const CHARS = [
       for (let i = 0; i < 9; i++) { const a = (i - 4) * 19 * D2R; b.add(sph(.022, 8, 6), { c: 0x5c2412, r: .4 }, 'chest', [Math.sin(a) * .125, .15 - Math.cos(a) * .09, .115 + Math.cos(a) * .02]); }
       rig.ribbons.push({ bone: 'hips', at: [.09, .02, -.09], n: 8, len: .1, w0: .05, w1: .055, c: 0xf0c987, c2: 0xe07a2a }, { bone: 'hips', at: [.03, .02, -.1], n: 7, len: .1, w0: .045, w1: .05, c: 0xf0c987, c2: 0xe07a2a }, { bone: 'hips', at: [0, 0, .115], n: 5, len: .1, w0: .08, w1: .07, c: 0xd9551a, c2: 0x9c2f10, out: [0, 0, 1], free: 1 });
     } },
-  { id: 'ratri', name: 'ราตรี', title: 'จอมเวทผีเสื้อกลางคืน', col: '#8d4fc0', rim: 0xdca6ff, fx: 0xc06bff, stance: 'st_dark', win: 'win_b', hp: 200, spd: 1.16, pow: 1.05, stats: [5, 10, 8],
+  { id: 'ratri', tn: 'ดูดวิญญาณ', td: 'สกิลที่โดนฟื้นเลือดให้ตัวเอง', name: 'ราตรี', title: 'จอมเวทผีเสื้อกลางคืน', col: '#8d4fc0', rim: 0xdca6ff, fx: 0xc06bff, stance: 'st_dark', win: 'win_b', hp: 200, spd: 1.16, pow: 1.05, stats: [5, 10, 8],
     quote: 'ความมืดก็เป็นบ้าน อย่าได้มาแย่ง', sp: ['ผีเสื้อล่าวิญญาณ', 'วาร์ปหลังเงา', 'ปีกรัตติกาล'], ult: 'จันทร์ดับ', kit: ['moth', 'warp', 'wings'],
     body: { s: .99, sh: .178, ua: .29, fa: .28, th: .47, sn: .47 },
     build(b, rig) {
@@ -83,7 +83,7 @@ const CHARS = [
       b.add(plate([[0, .06], [.03, 0], [0, -.08], [-.03, 0]], .02), gl, 'chest', [0, .06, .135]).add(tor(.145, .016), sv, 'hips', [0, .02, 0], [90, 0, 0], [1, .78, 1]).pair(plate([[-.035, 0], [.035, 0], [0, .2]], .02), sv, 'e', [.03, -.18, -.02], [0, 80, 0]).pair(plate([[-.045, .12], [.045, .12], [.03, -.12], [-.03, -.12]], .02), sv, 'k', [0, -.14, .055]);
       for (const k of [-1, 1]) rig.ribbons.push({ bone: 'chest', at: [k * .12, .14, -.09], n: 9, len: .125, w0: .05, w1: .24, leaf: 1, c: 0x4a2a68, c2: 0xc79a5e, curve: .35, g: .8 }, { bone: 'chest', at: [k * .06, .1, -.11], n: 7, len: .11, w0: .05, w1: .17, leaf: 1, c: 0x6b3b96, c2: 0x2b1740, curve: .3 });
     } },
-  { id: 'kala', name: 'กาลสูญ', title: 'ผู้กลืนจักรวาล', boss: 1, col: '#c2183a', rim: 0xff8896, fx: 0xff2f55, stance: 'st_boss', win: 'win_c', hp: 270, spd: .92, pow: 1.12, stats: [10, 7, 10],
+  { id: 'kala', tn: 'ขโมยเวลา', td: 'สกิลที่โดนลดคูลดาวน์ตัวเอง เพิ่มของศัตรู', name: 'กาลสูญ', title: 'ผู้กลืนจักรวาล', boss: 1, col: '#c2183a', rim: 0xff8896, fx: 0xff2f55, stance: 'st_boss', win: 'win_c', hp: 270, spd: .92, pow: 1.12, stats: [10, 7, 10],
     quote: 'ทุกจักรวาลมีวันสุดท้าย วันนี้คือของเจ้า', sp: ['หอกสุญญะ', 'ก้าวข้ามกาล', 'หยุดเวลา'], ult: 'กลืนจักรวาล', kit: ['spear', 'warp', 'stop'],
     body: { s: 1.17, sh: .225, ua: .33, fa: .33, th: .47, sn: .48, to: 1.03 },
     build(b, rig) {
@@ -97,8 +97,8 @@ const CHARS = [
       for (let i = 0; i < 3; i++) b.pair(cone(.013, .13, 5), bone, 'h', [-.03 + i * .03, -.15, .04], [160, 0, 0]);
       for (let i = -2; i <= 2; i++) rig.ribbons.push({ bone: 'chest', at: [i * .075, .16, -.12], n: 10, len: .15, w0: .05, w1: .085, c: 0x17131c, c2: 0x5b2a66, curve: .3 });
     } },
-  { id: 'mani', name: 'มณีกาฬ', title: 'ราชันผลึกดำ', boss: 1, col: '#1f62d6', rim: 0x9fd8ff, fx: 0x2c86ff, stance: 'st_boss', win: 'win_c', hp: 300, spd: .86, pow: 1.1, stats: [10, 5, 10],
-    quote: 'แสงของเจ้า จะเป็นผลึกชิ้นต่อไปของข้า', sp: ['ลำแสงฝ่ามือ', 'ฝนผลึก', 'ระเบิดแก่นดารา'], ult: 'แสงดับนิรันดร์', kit: ['ray', 'rain', 'nova'],
+  { id: 'mani', tn: 'ผลึกเกาะ', td: 'โดนสกิลครบ 3 ครั้ง ร่างกลายเป็นผลึกชั่วขณะ', name: 'มณีกาฬ', title: 'ราชันผลึกดำ', boss: 1, col: '#1f62d6', rim: 0x9fd8ff, fx: 0x2c86ff, stance: 'st_boss', win: 'win_c', hp: 250, spd: .88, pow: .8, stats: [10, 5, 10],
+    quote: 'แสงของเจ้า จะเป็นผลึกชิ้นต่อไปของข้า', sp: ['ลำแสงฝ่ามือ', 'ฝนผลึก', 'ระเบิดแก่นดารา', 'คุกผลึก', 'หอกพุ่งทลาย'], ult: 'แสงดับนิรันดร์', kit: ['ray', 'rain', 'nova', 'cage', 'lance'],
     body: { s: 1.22, sh: .25, hip: .11, ua: .33, fa: .33, th: .45, sn: .46, to: 1.02 },
     build(b, rig) {
       const ob = { c: 0x141b33, r: .16, m: .55 }, cu = { c: 0xd0733a, r: .28, m: .95 }, ice = { c: 0x9fdcff, r: .08, m: .3, e: .35 }, gl = { c: 0x4fb4ff, e: 2.6 }, oc = new THREE.OctahedronGeometry(.1);
@@ -134,6 +134,14 @@ const BASE = {
   TH: mv('palm_w', 'grab_h', 6, 3, 24, 20, .98, .3, 2, { grab: 1 })
 };
 const KIT = {
+  cage: mv('raise', 'slam_h', 30, 3, 24, 6, 0, 0, 0, { cage: 1, freeze: 80 }),
+  lance: mv('crouch', 'ram_h', 20, 18, 22, 14, 1.15, .2, 2, { vx: .24, kb: .25, lift: .12, big: 1, crys: 1 }),
+  // second phase versions of the challenge boss skills
+  ray2: mv('palm_w', 'palm_h', 24, 60, 24, 4, 16, .45, 1.15, { ray: 1.7, multi: 7, kb: .03, stun: 18, big: 1, endLift: .15 }),
+  rain2: mv('raise', 'raise', 18, 50, 12, 9, 0, 0, 0, { proj: { v: 0, r: .24, n: 10, gap: 5, sky: 1, big: 1 } }),
+  nova2: mv('curl', 'spread', 44, 30, 34, 18, 3.6, 0, 3.4, { kb: .2, lift: .17, big: 1, area: 1, nova: 1, armor: 3, multi: 26 }),
+  cage2: mv('raise', 'slam_h', 24, 3, 18, 8, 0, 0, 0, { cage: 3, freeze: 80 }),
+  lance2: mv('crouch', 'ram_h', 13, 17, 12, 9, 1.15, .2, 2, { vx: .27, kb: .2, lift: .12, big: 1, crys: 1, again: 2 }),
   ray: mv('palm_w', 'palm_h', 26, 44, 26, 4, 16, .45, 1.15, { ray: 1, multi: 7, kb: .035, stun: 18, big: 1, endLift: .13 }),
   rain: mv('raise', 'raise', 22, 40, 14, 9, 0, 0, 0, { proj: { v: 0, r: .24, n: 6, gap: 7, sky: 1, big: 1 } }),
   nova: mv('curl', 'spread', 48, 5, 34, 30, 3.3, 0, 3.4, { kb: .34, lift: .19, big: 1, area: 1, nova: 1, armor: 3 }),
@@ -155,3 +163,4 @@ const KIT = {
   spike: mv('smash_w', 'slam_h', 18, 4, 26, 17, 3.1, 0, 1.6, { low: 1, lift: .18, big: 1, quake: 1 }),
   stop: mv('raise', 'spread', 26, 3, 20, 4, 4.2, 0, 3, { freeze: 62, area: 1 })
 };
+for (const k in KIT) KIT[k].kit = 1;

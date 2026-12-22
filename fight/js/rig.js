@@ -167,13 +167,13 @@ function lathe(pts, seg = 20) { return new THREE.LatheGeometry(pts.map(p => new 
 // ---------- character material: painted by vertex data, with grime, rim light and hit flash
 function charMaterial(rim) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, skinning: true, envMapIntensity: .55 });
-  m.userData.u = { uFlash: { value: new THREE.Color(0, 0, 0) }, uRim: { value: lin(rim) }, uGlow: { value: 1 }, uFade: { value: 0 }, uRimK: { value: 1 } };
+  m.userData.u = { uFlash: { value: new THREE.Color(0, 0, 0) }, uRim: { value: lin(rim) }, uGlow: { value: 1 }, uFade: { value: 0 }, uRimK: { value: 1 }, uEmi: { value: new THREE.Color(1, .3, .06) }, uEmiK: { value: 0 } };
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, m.userData.u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 rme;varying vec3 vRme;varying vec3 vBind;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRme=rme;vBind=position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vRme;varying vec3 vBind;uniform vec3 uFlash,uRim;uniform float uGlow,uFade,uRimK;
+      varying vec3 vRme;varying vec3 vBind;uniform vec3 uFlash,uRim;uniform float uGlow,uFade,uRimK,uEmiK;uniform vec3 uEmi;
       float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
       float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -182,7 +182,7 @@ function charMaterial(rim) {
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(vRme.x+(gr-.5)*.38,.08,1.);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vRme.y;')
       .replace('#include <emissivemap_fragment>', `
-      totalEmissiveRadiance=vColor*vRme.z*uGlow;
+      totalEmissiveRadiance=mix(vColor,uEmi,uEmiK)*vRme.z*uGlow;
       {float fr=pow(1.-saturate(dot(normalize(vViewPosition),normal)),3.);totalEmissiveRadiance+=uRim*fr*uRimK*(.25+.75*saturate(normal.y*.7+.4))+uFlash*(.22+fr);}`);
   };
   return m;
