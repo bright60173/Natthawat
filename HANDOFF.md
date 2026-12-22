@@ -98,3 +98,11 @@ the whole team with real Claude through the Claude Code CLI.
    video export on iPhone Safari.
 5. The owner wants 10/10 clips; send viral reference clips are welcome (TikTok
    blocks automated download, so the owner uploads the video file).
+
+## Fighting game (`fight/`)
+
+"ศึกวันฟ้าแตก": 3D one-on-one fighter against the computer (three.js r128, no build step), with an
+original cast of 6. The owner asked for Avengers: Doomsday characters and Doctor Doom; the game uses
+original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars.js` (cast, moves),
+`world.js` (stages, effects), `audio.js` (synth sound), `game.js` (rules, AI, camera, UI),
+`voice/` (ElevenLabs announcer, Liam). `G.bot=1` makes the computer play both sides for testing.
