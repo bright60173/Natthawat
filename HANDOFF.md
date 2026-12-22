@@ -109,3 +109,4 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - Challenge boss "มณีกาฬ" (original; hand beam, crystal rain, nova) is `CHARS[6]`, only reachable from "ท้าบอสมณีกาฬ". Each character has 3 skill buttons with cooldowns (`CD` in `game.js`).
 - Published page: https://claude.ai/artifact/MhbcUWYCtKtLSPkACniYd3 (update that same link).
 - Skill traits per character are in `trait()` / `start()` in `game.js`; challenge boss has 5 skills, with phase-2 versions named `<skill>2` in `KIT`.
+- `js/post.js` is the HDR picture pipeline (bloom, shockwaves, blur, grade); `fx.el(id,...)` holds each character's element effect; pause menu has a low-quality toggle (`save.eco`).

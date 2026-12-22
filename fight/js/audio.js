@@ -4,7 +4,7 @@ const AU = {
   on: true, ctx: null, v: {},
   init() {
     if (this.ctx) { this.ctx.resume(); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    const c = this.ctx = new C(); this.out = c.createDynamicsCompressor(); this.out.connect(c.destination); this.sfx = c.createGain(); this.sfx.gain.value = .8; this.sfx.connect(this.out); this.mus = c.createGain(); this.mus.gain.value = .34; this.mus.connect(this.out);
+    const c = this.ctx = new C(); this.out = c.createDynamicsCompressor(); this.out.connect(c.destination); this.sfx = c.createGain(); this.sfx.gain.value = .8; this.sfx.connect(this.out); this.mus = c.createGain(); this.mus.gain.value = .34; this.mus.connect(this.out); { const L = c.sampleRate * 1.8 | 0, ib = c.createBuffer(2, L, c.sampleRate); for (let h = 0; h < 2; h++) { const d = ib.getChannelData(h); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3.2); } const v = c.createConvolver(), g = c.createGain(); v.buffer = ib; g.gain.value = .2; this.sfx.connect(v); v.connect(g); g.connect(this.out); }
     const b = this.nb = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     this.next = c.currentTime + .1; this.st = 0; setInterval(() => this.tick(), 60);
     for (const n of ['r1', 'r2', 'r3', 'fight', 'ko', 'win', 'lose', 'perfect']) fetch('voice/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => c.decodeAudioData(a, x => this.v[n] = x)).catch(() => { });
@@ -14,8 +14,9 @@ const AU = {
   tone(t, d, f, f2, g, type = 'sine', dst) { const c = this.ctx, o = c.createOscillator(), a = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(a); a.connect(dst || this.sfx); o.start(t); o.stop(t + d); },
   play(n) {
     if (!this.ctx || !this.on) return; const t = this.ctx.currentTime;
-    if (n === 'hit') { this.noise(t, .09, 1900, .8, .8); this.tone(t, .12, 190, 60, .7); }
-    else if (n === 'big') { this.noise(t, .2, 900, .5, 1.1, 'lowpass', 120); this.tone(t, .35, 150, 34, 1.1); this.noise(t, .05, 4200, .7, .5); }
+    if (n === 'hit') { const k = .85 + Math.random() * .3; this.noise(t, .09, 1900 * k, .8, .8); this.tone(t, .14, 210 * k, 52, .9); this.noise(t, .025, 5200 * k, .6, .6); }
+    else if (n === 'big') { this.noise(t, .2, 900, .5, 1.1, 'lowpass', 120); this.tone(t, .35, 150, 34, 1.1); this.noise(t, .05, 4200, .7, .6); this.tone(t + .015, .5, 70, 28, 1); this.noise(t + .05, .3, 600, .6, .35, 'bandpass', 140); }
+    else if (n === 'thunder') { this.noise(t, 1.6, 260, .5, .22, 'lowpass', 45); this.noise(t, .12, 1800, .6, .06); }
     else if (n === 'block') { this.tone(t, .13, 620, 380, .25, 'square'); this.noise(t, .07, 3000, 2, .4); }
     else if (n === 'parry') { this.tone(t, .6, 1760, 1740, .35); this.tone(t, .5, 2637, 2630, .22); this.noise(t, .1, 6000, 1, .4); }
     else if (n === 'whoosh') this.noise(t, .15, 500, 1.4, .28, 'bandpass', 1700);
