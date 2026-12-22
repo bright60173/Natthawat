@@ -253,6 +253,15 @@ const POSE = {
   launch: p({ rt: -58, hp: [0, -30, 0], sp: [-16, 0, 0], ch: [-20, 0, 0], hd: [-30, -10, 0], aL: [-66, 0, 40], eL: -26, aR: [-50, 0, -50], eR: -30, tL: [-46, 0, 10], kL: 34, tR: [-24, 0, -10], kR: 50, fL: [30, 0, 0], fR: [40, 0, 0] }),
   spinout: p({ rt: -84, hp: [0, 0, 0], sp: [10, 0, 0], ch: [14, 0, 0], hd: [20, 0, 0], aL: [-90, 0, 30], eL: -16, aR: [-96, 0, -30], eR: -16, tL: [-60, 0, 10], kL: 20, tR: [-50, 0, -10], kR: 24, fL: [30, 0, 0], fR: [40, 0, 0] }),
   down: p({ rt: -88, hp: [0, -12, 0], sp: [2, 0, 0], ch: [0, 0, 0], hd: [6, -20, 0], aL: [-4, 0, 62], eL: -28, aR: [-8, 0, -48], eR: -46, tL: [-22, 0, 12], kL: 42, tR: [-3, 0, -10], kR: 8, fL: [24, 0, 0], fR: [40, 0, 0] }),
+  // swordsman
+  st_sam: p({ hp: [8, -34, 0], sp: [6, 0, 0], ch: [4, 0, 0], hd: [6, -16, 0], aL: [-44, -34, 4], eL: -58, aR: [-40, 16, -6], eR: -52, tL: [-46, 0, 10], kL: 50, tR: [28, -24, -12], kR: 28 }),
+  sA_w: p({ hp: [8, 14, 0], sp: [6, 14, 0], ch: [4, 22, 0], hd: [6, 0, 0], aR: [-92, 82, 0], eR: -46, aL: [-60, 20, 0], eL: -90, tL: [-40, 0, 8], kL: 48 }),
+  sA_h: p({ hp: [16, -52, 0], sp: [10, -10, 0], ch: [6, -16, 0], hd: [6, 0, 0], aR: [-86, -26, 0], eR: -4, aL: [10, 0, 50], eL: -40, tL: [-62, 0, 8], kL: 62, tR: [42, -14, -8], kR: 16, fR: [44, -20, 0] }),
+  sB_w: p({ hp: [22, -60, 0], sp: [12, -8, 0], aR: [30, -20, -20], eR: -20, aL: [-40, 0, 20], eL: -80, tL: [-70, 0, 8], kL: 86, tR: [0, -20, -10], kR: 70, fR: [30, -30, 0] }),
+  sB_h: p({ hp: [-8, 12, 0], sp: [-10, 10, 0], ch: [-12, 14, 0], hd: [-20, 0, 0], aR: [-150, -6, 0], eR: -6, aL: [16, 0, 48], eL: -40, tL: [-22, 0, 6], kL: 16, tR: [30, 0, -8], kR: 14, fR: [46, 0, 0] }),
+  iai_w: p({ hp: [30, 24, 0], sp: [16, 14, 0], ch: [6, 14, 0], hd: [2, 0, 0], aR: [-36, 76, 0], eR: -58, aL: [-10, 0, 14], eL: -70, tL: [-92, 0, 12], kL: 104, tR: [26, -10, -12], kR: 60, fR: [54, -20, 0] }),
+  iai_h: p({ hp: [30, -46, 0], sp: [14, -12, 0], ch: [4, -16, 0], hd: [0, 0, 0], aR: [-84, -34, 0], eR: 0, aL: [40, 0, 40], eL: -10, tL: [-84, 0, 8], kL: 80, tR: [58, -8, -8], kR: 8, fR: [66, -10, 0] }),
+  win_s: p({ hp: [0, -26, 0], sp: [0, 0, 0], ch: [-2, 0, 0], hd: [10, -30, 0], aR: [-14, 0, -30], eR: -10, aL: [-30, -40, 4], eL: -84, tL: [-6, 0, 9], kL: 6, tR: [6, -20, -10], kR: 6, fR: [0, -34, 0] }),
   // attacks: *_w wind-up, *_h impact
   jab_w: p({ hp: [4, -30, 0], ch: [6, 8, 0], aL: [-34, 0, 14], eL: -124 }),
   jab_h: p({ hp: [9, -62, 0], sp: [8, -8, 0], ch: [6, -14, 0], hd: [6, -8, 0], aL: [-91, -2, 0], eL: -3, aR: [-36, 6, -8], eR: -122, tL: [-44, 0, 6], kL: 34, tR: [32, -14, -8], kR: 22, fR: [26, -30, 0] }),
@@ -307,7 +316,7 @@ class Rig {
     this.extras.forEach(e => this.bones[e.bone].add(e.obj));
     this.cur = Float32Array.from(POSE[def.stance || 'st']); this.tmp = new Float32Array(PN); this.trail = [];
   }
-  dispose() { this.scene.remove(this.g); this.ribbons.forEach(r => { this.scene.remove(r.mesh); r.mesh.geometry.dispose(); }); this.mesh.geometry.dispose(); this.mat.dispose(); }
+  dispose() { this.scene.remove(this.g); this.ribbons.forEach(r => { this.scene.remove(r.mesh); r.mesh.geometry.dispose(); r.mesh.material.dispose(); }); this.mesh.skeleton.dispose(); this.extras.forEach(e => e.obj.traverse(o => { if (o.geometry) o.geometry.dispose(); })); this.mesh.geometry.dispose(); this.mat.dispose(); }
   setVisible(v) { this.g.visible = v; this.ribbons.forEach(r => r.mesh.visible = v); }
   // pose: target angles, k: how fast to follow it, ground: keep lowest point on y
   apply(pose, x, y, face, k, dt, ground, z = 0) {

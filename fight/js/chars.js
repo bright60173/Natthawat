@@ -114,6 +114,27 @@ const CHARS = [
       // floating shards behind the back
       const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x8fd0ff, roughness: .08, metalness: .3, emissive: 0x1a58b0, emissiveIntensity: .8, flatShading: true });
       for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, s = new THREE.Mesh(oc, m); s.position.set(Math.sin(a) * .56, Math.cos(a) * .56, 0); s.rotation.z = -a; s.scale.set(.42, 1.5 + (i % 2) * .7, .42); g.add(s); } g.position.set(0, .14, -.3); rig.extras.push({ bone: 'chest', obj: g }); rig.halo = g;
+    } },
+  { id: 'sen', tn: 'พัวพันควอนตัม', td: 'สกิลที่โดนจะฟันซ้ำเองอีกครั้งจากอีกมิติ', name: 'เซ็นริ', title: 'ซามูไรควอนตัม', col: '#12b886', rim: 0x9dffd9, fx: 0x2dffb0, fx2: 0xff3d9a, stance: 'st_sam', win: 'win_s', hp: 192, spd: 1.1, pow: 1, stats: [6, 9, 9],
+    quote: 'ข้าฟันไปแล้ว ในทุกความเป็นไปได้', sp: ['ฟันผ่ามิติ', 'ชักดาบข้ามควอนตัม', 'ร่างซ้อนสถานะ'], ult: 'หมื่นดาบยุบจักรวาล', kit: ['cres', 'iai', 'sup'], base: 'SWORD',
+    body: { s: 1.01, sh: .195, ua: .29, fa: .27, th: .46, sn: .45 },
+    build(b, rig) {
+      const ink = { c: 0x16181d, r: .32, m: .45 }, iv = { c: 0xe9e2d2, c2: 0xb9ae9b, r: .42, m: .08 }, cl = { c: 0x23303a, r: .9 }, br = { c: 0xb98a4a, r: .3, m: 1 }, gl = { c: 0x35ffb5, e: 2.8 }, mg = { c: 0xff3d9a, e: 2.4 };
+      b.torso(cl, 1.02, .92, 1).arms(cl, ink, .92).legs(cl, ink, 1.12, 1).fists(ink, .92).feet(ink, .98);
+      // layered chest and skirt plates
+      for (let i = 0; i < 4; i++) b.add(plate([[-.15 + i * .008, .03], [.15 - i * .008, .03], [.14 - i * .008, -.035], [-.14 + i * .008, -.035]], .03, .01), i ? (i === 2 ? br : ink) : iv, 'chest', [0, .1 - i * .062, .118 - i * .006], [-4, 0, 0]);
+      for (let k = 0; k < 6; k++) { const an = k / 6 * 360 + 30; for (let j = 0; j < 3; j++) b.add(plate([[-.075, .04], [.075, .04], [.085, -.04], [-.085, -.04]], .016, .007), j === 2 ? iv : ink, 'hips', [Math.sin(an * D2R) * (.165 + j * .02), -.03 - j * .075, Math.cos(an * D2R) * (.13 + j * .02)], [-10, an, 0]); }
+      for (let j = 0; j < 3; j++) b.pair(plate([[-.1, .045], [.1, .045], [.11, -.045], [-.11, -.045]], .02, .008), j === 0 ? iv : ink, 'a', [.075 + j * .018, .05 - j * .078, 0], [0, 90, 0]);
+      b.pair(plate([[-.045, .11], [.045, .11], [.035, -.12], [-.035, -.12]], .025, .01), iv, 'e', [.02, -.14, .035]).pair(plate([[-.05, .15], [.05, .15], [.035, -.16], [-.035, -.16]], .025, .01), iv, 'k', [0, -.16, .058]).pair(box(.012, .2, .012), gl, 'k', [0, -.16, .085]);
+      // helmet: flared neck guard, faceplate slit, broken orbit crest
+      b.add(GEO.head, ink, 'head', [0, .075, .008]).add(shell(.128, 0, 360, 0, 84), iv, 'head', [0, .115, -.004], [-6, 0, 0], [.95, 1, 1.08]); for (let j = 0; j < 3; j++) b.add(new THREE.CylinderGeometry(.128 + j * .02, .15 + j * .022, .035, 24, 1, true, 1.0, 4.28), j % 2 ? ink : iv, 'head', [0, .1 - j * .034, -.005]);
+      b.add(box(.15, .016, .02), gl, 'head', [0, .098, .108]).add(plate([[-.06, .03], [.06, .03], [.045, -.05], [0, -.075], [-.045, -.05]], .03, .01), iv, 'head', [0, .04, .1]).add(tor(.15, .011, 255, 40), br, 'head', [0, .235, .06], [0, 0, 118]).add(tor(.105, .007, 200, 30), gl, 'head', [0, .235, .06], [0, 0, -40]).add(sph(.022), mg, 'head', [.13, .31, .06]).add(sph(.016), gl, 'head', [-.075, .16, .07]);
+      b.add(tor(.15, .026), { c: 0x9b2350, r: .8 }, 'hips', [0, .045, 0], [90, 0, 0], [1, .8, 1]).add(box(.022, .05, .7), ink, 'hips', [.2, .02, -.14], [24, 0, 0]).add(box(.03, .058, .05), br, 'hips', [.2, -.115, .16], [24, 0, 0]);
+      // energy katana held in the right hand, pointing forward and out
+      const R = [37, 0, 0], at = d => [0, -.055 - d * .6, d * .8]; b.add(cyl(.016, .016, .28, 10), { c: 0x9b2350, r: .8 }, 'hR', at(-.05), [127, 0, 0]).add(cyl(.05, .05, .014, 8), br, 'hR', at(.1), [127, 0, 0]).add(box(.012, .03, 1), { c: 0xdfe9ea, r: .12, m: 1 }, 'hR', at(.6), R).add(box(.007, .02, 1.02), gl, 'hR', [0, at(.61)[1] - .017, at(.61)[2] - .013], R).add(cone(.018, .09, 4), gl, 'hR', at(1.14), [127, 0, 0]);
+      rig.tip = [at(1.15), at(.25)];
+      for (const k of [-1, 1]) rig.ribbons.push({ bone: 'head', at: [k * .03, .06, -.13], n: 8, len: .09, w0: .02, w1: .03, c: 0x9b2350, c2: 0xff5aa8, g: .7, tip: 1 });
+      rig.ribbons.push({ bone: 'chest', at: [.11, .16, -.09], n: 9, len: .115, w0: .05, w1: .11, c: 0x1d2a33, c2: 0x1c8f74, curve: .3 });
     } }
 ];
 
@@ -133,7 +154,17 @@ const BASE = {
   AK: mv('jump', 'akick', 7, 12, 6, 12, 1.2, -.7, .9, { limb: 'fR', over: 1, stun: 24, air: 1 }),
   TH: mv('palm_w', 'grab_h', 6, 3, 24, 20, .98, .3, 2, { grab: 1 })
 };
+const SWORD = {
+  P1: mv('sA_w', 'sA_h', 6, 3, 10, 7, 1.55, .9, 1.65, { kb: .05, next: { P: 'P2', K: 'K1' }, vx: .03 }),
+  P2: mv('sB_w', 'sB_h', 7, 4, 13, 7, 1.5, .6, 2, { kb: .05, next: { P: 'P3', K: 'K2' }, vx: .045 }),
+  P3: mv('smash_w', 'sA_h', 10, 4, 22, 12, 1.6, .4, 2.2, { lift: .16, big: 1, vx: .06, spin: 1 }),
+  FP: mv('smash_w', 'smash_h', 17, 4, 20, 16, 1.6, .2, 2.2, { over: 1, big: 1, stun: 26, vx: .05 }),
+  DP: mv('sB_w', 'sB_h', 7, 5, 26, 12, 1.4, .6, 2.6, { lift: .19, big: 1 })
+};
 const KIT = {
+  cres: mv('sA_w', 'sA_h', 13, 12, 18, 8, 0, 0, 0, { proj: { v: .23, r: .34, n: 2, gap: 9, big: 1 } }),
+  iai: mv('iai_w', 'iai_h', 20, 5, 26, 15, 4.2, .3, 2, { iai: 1, kb: .05, lift: .13, big: 1 }),
+  sup: mv('iai_w', 'sB_h', 14, 28, 20, 4, 2, 0, 2.6, { area: 1, sup: 1, multi: 6, stun: 20, inv: 6, endLift: .17, big: 1, hs: ['sB_h', 'sA_w', 'sA_h', 'smash_h', 'iai_h'] }),
   cage: mv('raise', 'slam_h', 30, 3, 24, 6, 0, 0, 0, { cage: 1, freeze: 80 }),
   lance: mv('crouch', 'ram_h', 20, 18, 22, 14, 1.15, .2, 2, { vx: .24, kb: .25, lift: .12, big: 1, crys: 1 }),
   // second phase versions of the challenge boss skills

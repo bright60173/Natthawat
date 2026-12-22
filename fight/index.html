@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th" data-theme="dark"><head><meta charset="utf-8">
 <title>ศึกวันฟ้าแตก</title>
-<meta name="claude:search" content="เกมต่อสู้ 3 มิติแบบดวลตัวต่อตัวแนวนอน เลือกฮีโร่ 1 ใน 6 ตัวสู้กับคอมพิวเตอร์ ไล่ 5 ศึกไปจนถึงบอสกาลสูญ หรือท้าบอสมณีกาฬ มีคอมโบ สกิลตัวละ 3 ท่า ปัดป้อง และไม้ตาย ฉากวันสิ้นโลกท้องฟ้าแตก เล่นด้วยปุ่มบนจอหรือคีย์บอร์ด 3D fighting game, one on one versus arcade fighter.">
+<meta name="claude:search" content="เกมต่อสู้ 3 มิติแบบดวลตัวต่อตัวแนวนอน เลือกนักสู้ 1 ใน 7 ตัว รวมซามูไรควอนตัมสู้กับคอมพิวเตอร์ ไล่ 5 ศึกไปจนถึงบอสกาลสูญ หรือท้าบอสมณีกาฬ มีคอมโบ สกิลตัวละ 3 ท่า ปัดป้อง และไม้ตาย ฉากวันสิ้นโลกท้องฟ้าแตก เล่นด้วยปุ่มบนจอหรือคีย์บอร์ด 3D fighting game, one on one versus arcade fighter.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,800&display=swap">
 <style>
@@ -19,7 +19,7 @@ h1,h2{margin:0;font-style:italic;font-weight:800;line-height:1.12}p{margin:0}
 #sel{justify-content:space-between;align-items:stretch;gap:16px}#card{width:min(360px,44vw);background:var(--ink);padding:16px 18px;align-self:center;max-height:100%;overflow:auto}#card h2{font-size:36px}#card>p{color:#d9c7b0}#sq{margin:6px 0 8px}
 #ss p{display:flex;align-items:center;gap:10px;font-size:15px}#ss span{width:4em}#ss em{flex:1;height:8px;background:#43342e}#ss u{display:block;height:100%}
 ul{list-style:none;margin:8px 0 0;padding:0}li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0;border-top:1px solid #43342e}li b{font-weight:600;color:#fff;text-align:right}
-#side{display:flex;flex-direction:column;justify-content:center;gap:8px;width:min(230px,28vw)}#grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}#grid button{background:var(--ink);color:var(--pa);border-bottom:6px solid var(--k);padding:10px 4px}#grid button.on{background:var(--k);color:#fff}
+#side{display:flex;flex-direction:column;justify-content:center;gap:8px;width:min(230px,28vw)}#grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}#grid button{background:var(--ink);color:var(--pa);border-bottom:6px solid var(--k);padding:10px 4px}#grid button:last-child{grid-column:1/-1}#grid button.on{background:var(--k);color:#fff}
 #vs{flex-direction:column;justify-content:space-between;align-items:center;text-align:center}#vs .row{width:100%;justify-content:space-between}#va,#vb{font-size:clamp(30px,6vw,64px);padding:2px 26px;color:#fff}.box{background:var(--ink);padding:12px 20px;max-width:600px;display:grid;gap:6px;justify-items:center}
 #end,#pz{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}#end h1{font-size:clamp(38px,8vw,84px);text-shadow:0 4px 0 var(--ink)}#end p{background:var(--ink);padding:6px 16px}
 #pz{background:#17100ee6;z-index:6}#pl{width:min(560px,100%);columns:2;column-gap:28px;text-align:left}#pl li{break-inside:avoid}
@@ -48,7 +48,7 @@ ul{list-style:none;margin:8px 0 0;padding:0}li{display:flex;justify-content:spac
 <div id="cb1" class="cb"></div><div id="cb2" class="cb"></div><div id="w1" class="wd"></div><div id="w2" class="wd"></div>
 <div id="big"></div><div id="tip"></div><div id="ulti"><div id="uw"></div><div id="un"></div></div>
 <div id="joy"><div id="knob"></div></div><div id="btns"><button data-b="G">กัน</button><button data-b="P">หมัด</button><button data-b="K">เตะ</button><button data-b="1" id="s1">สกิล 1</button><button data-b="2" id="s2">สกิล 2</button><button data-b="3" id="s3">สกิล 3</button><button data-b="U" id="bu">ไม้ตาย</button></div></div>
-<section class="sc" id="title"><h1>ศึกวัน<br>ฟ้าแตก</h1><div style="display:grid;gap:12px"><p>จักรวาลกำลังชนกัน ฮีโร่ห้าคน ผู้ทำลายล้างหนึ่งเดียว</p><div class="row"><button class="go" id="b1">เริ่มศึก</button><button id="b2">ดวลด่วน</button><button id="b3">ท้าบอสมณีกาฬ</button></div><div class="row" id="lv" style="gap:4px"></div></div></section>
+<section class="sc" id="title"><h1>ศึกวัน<br>ฟ้าแตก</h1><div style="display:grid;gap:12px"><p>จักรวาลกำลังชนกัน ฮีโร่หกคน ผู้ทำลายล้างหนึ่งเดียว</p><div class="row"><button class="go" id="b1">เริ่มศึก</button><button id="b2">ดวลด่วน</button><button id="b3">ท้าบอสมณีกาฬ</button></div><div class="row" id="lv" style="gap:4px"></div></div></section>
 <section class="sc" id="sel"><div id="card"><h2 id="sn"></h2><p id="st"></p><p id="sq"></p><div id="ss"></div><ul id="sm"></ul></div><div id="side"><div id="grid"></div><div class="row"><button class="go" id="go" style="flex:2">ลุย</button><button class="gh" id="bk">กลับ</button></div></div></section>
 <section class="sc" id="vs"><div class="row"><h2 id="va"></h2><h2 id="vb"></h2></div><div class="box"><b id="vn"></b><p id="vt"></p><p id="vq"></p><button class="go" id="vg">สู้</button></div></section>
 <section class="sc" id="end"><h1 id="rt"></h1><p id="rq"></p><div class="row"><button class="go" id="rb"></button><button id="rm">หน้าแรก</button></div></section>

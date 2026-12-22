@@ -24,6 +24,7 @@ const AU = {
     else if (n === 'boom') { this.noise(t, .8, 1300, .4, 1.2, 'lowpass', 60); this.tone(t, .8, 110, 26, 1.2); }
     else if (n === 'ult') { this.tone(t, .9, 90, 720, .3, 'sawtooth'); this.noise(t, .9, 200, 1, .5, 'bandpass', 5000); this.tone(t + .1, 1, 880, 880, .16); }
     else if (n === 'stop') { this.tone(t, 1, 900, 60, .4, 'triangle'); this.noise(t, .7, 5000, 1, .3, 'bandpass', 200); }
+    else if (n === 'blade') { const k = .9 + Math.random() * .25; this.noise(t, .2, 7200 * k, 1.6, .55, 'bandpass', 2200); this.tone(t, .4, 2960 * k, 2700 * k, .12); this.tone(t, .3, 4440 * k, 4300 * k, .07); this.noise(t, .05, 9500, .7, .4, 'highpass'); }
     else if (n === 'land') { this.noise(t, .16, 300, .7, .6, 'lowpass'); this.tone(t, .14, 90, 40, .6); }
     else if (n === 'ui') this.tone(t, .07, 520, 780, .16, 'triangle');
     else if (n === 'go') { this.tone(t, .1, 392, 392, .2, 'triangle'); this.tone(t + .07, .16, 587, 587, .22, 'triangle'); }

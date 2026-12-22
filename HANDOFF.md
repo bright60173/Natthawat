@@ -110,3 +110,4 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - Published page: https://claude.ai/artifact/MhbcUWYCtKtLSPkACniYd3 (update that same link).
 - Skill traits per character are in `trait()` / `start()` in `game.js`; challenge boss has 5 skills, with phase-2 versions named `<skill>2` in `KIT`.
 - `js/post.js` is the HDR picture pipeline (bloom, shockwaves, blur, grade); `fx.el(id,...)` holds each character's element effect; pause menu has a low-quality toggle (`save.eco`).
+- `CHARS[7]` is เซ็นริ, the quantum samurai (original): sword moves in `SWORD`, effects `fx.cut`, `fx.ghost`, `fx.shatter`, screen cut in `post.js`. Selectable order is `PICK`.
