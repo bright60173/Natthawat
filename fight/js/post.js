@@ -34,7 +34,7 @@ class Post {
     for (let i = 0; i < n; i++) { D.t.value = src.texture; D.p.value.set(1 / src.width, 1 / src.height); D.th.value = i ? 0 : 1.25; this.pass(this.dn, this.d[i]); src = this.d[i]; }
     for (let i = n - 2; i >= 0; i--) { U.t.value = src.texture; U.b.value = this.d[i].texture; U.p.value.set(1 / src.width, 1 / src.height); this.pass(this.up, this.o[i]); src = this.o[i]; }
     const c = this.cu, v = new V3(), pj = (x, y, z = 0) => { v.set(x, y, z).project(cam); return [v.x * .5 + .5, v.y * .5 + .5]; }; for (let i = 0; i < 4; i++) { const s = this.shocks[i]; if (s) { const p = pj(s.x, s.y, s.z); c.s.value[i].set(p[0], p[1], s.r, s.w); } else c.s.value[i].set(0, 0, 9, 0); }
-    const p = focus ? pj(focus.x, focus.y, focus.z) : [.5, .5]; c.c.value.set(p[0], p[1]); c.t.value = this.rt.texture; c.b.value = src.texture; c.as.value = cam.aspect; c.px.value.set(1 / this.rt.width, 1 / this.rt.height); c.ca.value = this.ca; c.bl.value = this.blur; c.ink.value = this.ink; c.cu.value.set(this.cutA, this.cut); this.cut *= Math.exp(-3.2 * dt); if (this.cut < .002) this.cut = 0; c.tm.value = this.t % 60; this.pass(this.co, null); R.shadowMap.autoUpdate = sm;
+    const p = focus ? pj(focus.x, focus.y, focus.z) : [.5, .5]; c.c.value.set(p[0], p[1]); c.t.value = this.rt.texture; c.b.value = src.texture; c.as.value = cam.aspect; c.px.value.set(1 / this.rt.width, 1 / this.rt.height); c.ca.value = this.ca; c.bl.value = this.blur; c.ink.value = this.ink; c.cu.value.set(this.cutA, this.cut); this.cut *= Math.exp(-3.2 * dt); if (this.cut < .002) this.cut = 0; c.tm.value = this.t % 60; if (this.pre) this.pre(); this.pass(this.co, null); R.shadowMap.autoUpdate = sm;
   }
 }
 // glowing energy surface: bright rim, moving veins
