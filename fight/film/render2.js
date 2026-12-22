@@ -1,0 +1,23 @@
+// node render2.js <out dir> <worker> <workers> [w h] [ticks t1,t2,... | "audio"]   60 fps; film2.js on anim3d.js
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const [out, wk, wn, w = 1280, h = 720, only = ''] = process.argv.slice(2), R = path.join(__dirname, '..'), PT = 9300 + +wk + (only ? 40 : 0) + (process.pid % 50) * 5;
+(async () => {
+  fs.mkdirSync(out, { recursive: true }); const s = http.createServer((q, r) => { const f = R + (q.url === '/' ? '/index.html' : q.url.split('?')[0]); fs.existsSync(f) ? r.end(fs.readFileSync(f)) : (r.statusCode = 404, r.end()); }).listen(PT);
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: +w, height: +h } }); p.on('pageerror', e => console.log('ERR', e.stack.slice(0, 500)));
+  await p.addInitScript(() => { window.NOLOOP = 1; let q = 1; window.SEED = n => q = (n * 7919 + 13) % 2147483647 || 1; Math.random = () => (q = q * 48271 % 2147483647) / 2147483647; });
+  if (process.env.THREE) await p.route('**/three.min.js', r => r.fulfill({ path: process.env.THREE, contentType: 'text/javascript' }));
+  await p.goto(`http://localhost:${PT}/`); await p.waitForFunction(() => !document.getElementById('load')); for (const f of ['anim3d', 'film2']) await p.addScriptTag({ path: __dirname + '/' + f + '.js' }); const audio = only === 'audio';
+  const N = await p.evaluate(async a => {
+    if (a) { const O = new OfflineAudioContext(2, 44100 * 75, 44100); window.NOW = 0; const px = new Proxy(O, { get: (t, k) => k === 'currentTime' ? NOW : k === 'state' ? 'running' : k === 'resume' ? () => { } : typeof t[k] === 'function' ? t[k].bind(t) : t[k] }); window.AudioContext = function () { return px; }; const si = setInterval; window.setInterval = () => 0; AU.init(); window.setInterval = si; window.OFF = O; }
+    window.R0 = ren.render.bind(ren); window.P0 = POST.pass; SEED(1); const N = FILM.setup() + FILM.endf; FILM.overlay(); await document.fonts.load('italic 800 40px Kanit', 'มณีกาฬ'); await document.fonts.load('600 20px Kanit', 'ก'); await document.fonts.ready;
+    window.ADV = (n, draw) => { SEED(n + 2); if (window.OFF) { NOW = n / 60; if (!FILM.quiet) AU.tick(); } ren.render = draw ? R0 : () => { }; POST.pass = draw ? P0 : () => { }; FILM.frame(draw); return FILM.t; }; return N;
+  }, audio);
+  if (only === 'check') { console.log(await p.evaluate(N => { const o = [], L = {}; for (let i = 0; i < N; i++) { const t0 = FILM.t, t = ADV(i, false), dt = Math.max(.05, t - t0); FILM.acts.slice(0, 2).forEach((a, k) => { for (const b of ['head', 'hips', 'fL', 'fR', 'hL', 'hR', 'eL', 'kL', 'kR']) { const p = a.at(b), q = L[k + b]; if (!isFinite(p.x + p.y + p.z)) o.push([t | 0, k, b, 'NaN']); else if (q) { const d = p.distanceTo(q) / dt; if (d > .62) o.push([t | 0, k, b, +d.toFixed(2)]); } L[k + b] = p; } }); } return 'frames ' + N + ' jumps ' + o.length + ' ' + [...new Set(o.map(q => q[0] + (q[3] === 'NaN' ? 'NaN' : '')))].join(' '); }, N)); await b.close(); s.close(); return; }
+  const list = only && !audio ? only.split(',').map(Number) : null ; let t0 = Date.now(), done = 0, nx = 0;
+  if (audio) { const d = await p.evaluate(async N => { for (let i = 0; i < N; i++) ADV(i, false); const B = await OFF.startRendering(), L = B.getChannelData(0), R = B.getChannelData(1), o = new Int16Array(L.length * 2); for (let i = 0; i < L.length; i++) { o[i * 2] = Math.max(-1, Math.min(1, L[i])) * 32767; o[i * 2 + 1] = Math.max(-1, Math.min(1, R[i])) * 32767; } const u = new Uint8Array(o.buffer); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }, N); fs.writeFileSync(out + '/audio.raw', Buffer.from(d, 'base64')); }
+  else for (let i = 0; i < N; i++) {
+    if (list) { if (nx >= list.length) break; const t = await p.evaluate(([i, w]) => { let t = ADV(i, false), n = i; while (t < w && n - i < 4000) t = ADV(++n, false); ADV(++n, true); return [n]; }, [i, list[nx]]); i = t[0]; await p.screenshot({ path: `${out}/t${list[nx++]}.jpg`, type: 'jpeg', quality: 90 }); done++; continue; }
+    const f = `${out}/f${String(i).padStart(5, '0')}.jpg`, mine = i % wn === +wk && !fs.existsSync(f); await p.evaluate(([i, m]) => ADV(i, m), [i, mine]); if (mine) { await p.screenshot({ path: f + '.tmp', type: 'jpeg', quality: 95 }); fs.renameSync(f + '.tmp', f); done++; }
+  }
+  console.log('worker', wk, 'of', N, 'frames', done, ((Date.now() - t0) / 1000 | 0) + 's'); await b.close(); s.close();
+})();
