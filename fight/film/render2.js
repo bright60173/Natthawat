@@ -1,8 +1,8 @@
 // node render2.js <out dir> <worker> <workers> [w h] [ticks t1,t2,... | "audio"]   60 fps; film2.js on anim3d.js
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const [out, wk, wn, w = 1280, h = 720, only = ''] = process.argv.slice(2), R = path.join(__dirname, '..'), PT = 9300 + +wk + (only ? 40 : 0) + (process.pid % 50) * 5;
+const [out, wk, wn, w = 1280, h = 720, only = ''] = process.argv.slice(2), R = path.join(__dirname, '..');
 (async () => {
-  fs.mkdirSync(out, { recursive: true }); const s = http.createServer((q, r) => { const f = R + (q.url === '/' ? '/index.html' : q.url.split('?')[0]); fs.existsSync(f) ? r.end(fs.readFileSync(f)) : (r.statusCode = 404, r.end()); }).listen(PT);
+  fs.mkdirSync(out, { recursive: true }); const s = http.createServer((q, r) => { const f = R + (q.url === '/' ? '/index.html' : q.url.split('?')[0]); fs.existsSync(f) ? r.end(fs.readFileSync(f)) : (r.statusCode = 404, r.end()); }).listen(0); await new Promise(r => s.listening ? r() : s.once('listening', r)); const PT = s.address().port;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: +w, height: +h } }); p.on('pageerror', e => console.log('ERR', e.stack.slice(0, 500)));
   await p.addInitScript(() => { window.NOLOOP = 1; let q = 1; window.SEED = n => q = (n * 7919 + 13) % 2147483647 || 1; Math.random = () => (q = q * 48271 % 2147483647) / 2147483647; });
   if (process.env.THREE) await p.route('**/three.min.js', r => r.fulfill({ path: process.env.THREE, contentType: 'text/javascript' }));
