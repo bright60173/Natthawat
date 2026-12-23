@@ -1,0 +1,15 @@
+D=[("ไร้นาม","น้ำหนักของความว่าง","#1f2f78","ชุดคลุมที่ข้างในว่างเปล่า เห็นแค่ดวงตา<br>มือลอยอยู่เอง ไม่มีแขน ไม่มีขา","คุมแรงโน้มถ่วง","ยกพื้นทั้งลานขึ้นฟ้าแล้วทุ่มลงมา<br>กดศัตรูให้หนักจนขยับไม่ได้<br>กลับทิศให้ศัตรูตกขึ้นฟ้า",["#20306e","#0d1538","#e0a24a","#ffb14a"]),
+("โลกันต์","หอกไฟนรก","#a8320c","อสูรร่างยักษ์ เกราะหินดำมีลาวาข้างใน<br>เขาม้วน ผมเป็นเปลวไฟ","หอกไฟนรก","แทงหอกทีเดียวไฟพุ่งทะลุทั้งแนว<br>ปักหอกลงพื้นให้เสาไฟผุดรอบตัว<br>ยิ่งโดนตี ไฟยิ่งแรง",["#1b1414","#9a5a2a","#ff5414","#ffc23a"]),
+("โม่หลง","ผู้วาดมังกร","#30343c","จิตรกรตัวสูง สวมหมวกงอบ<br>ใบหน้าเป็นยันต์กระดาษ","มังกรหมึก","วาดเส้นในอากาศแล้วกลายเป็นมังกร<br>สาดหมึกเป็นกำแพงกับคลื่นดำ<br>แปลงตัวเป็นหมึกหลบการโจมตี",["#f2efe6","#0d0f14","#b5261e","#cfa04a"]),
+("เรวดี","ผู้ล่ามวิญญาณ","#14665f","นักรบหญิง หน้าเย็นชา ปิดครึ่งหน้า<br>ผมยาว เกราะเขียวทะเล","โซ่วิญญาณกับเคียว","โซ่พุ่งจากพื้นมัดแขนขาศัตรู<br>ดึงศัตรูเข้ามาฟันด้วยเคียว<br>เรียกวิญญาณมารุมโจมตี",["#1f6b66","#c3d0d2","#46f0cc","#a9c9c2"]),
+("กังสดาล","ระฆังสะเทือนฟ้า","#8a5516","รูปหล่อสำริดมีชีวิต ตัวใหญ่ใจเย็น<br>ยิ้มตลอดเวลา แบกระฆังไว้บนหลัง","คลื่นเสียง","ตีระฆังหนึ่งครั้ง คลื่นเสียงระเบิดเป็นวง<br>ครอบศัตรูด้วยระฆังยักษ์<br>เสียงสะท้อนกลับมาตีซ้ำ",["#7c5226","#b8863e","#3f7d68","#7a2a22"]),
+("พันเงา","กระจกไร้หน้า","#4a4f9c","ร่างแก้วเจียระไน ไม่มีใบหน้า<br>ปีกเป็นเศษกระจก มีรอยร้าวเรืองแสงกลางอก","กระจกกับร่างลวง","แยกเป็นหลายร่าง ไม่รู้ว่าตัวไหนจริง<br>สะท้อนท่าของคู่ต่อสู้กลับไป<br>แตกเป็นเศษแล้วประกอบร่างใหม่",["#b4bedb","#6f7cab","#232840","#a98cff"])]
+C='''<!doctype html><meta charset=utf8><style>*{box-sizing:border-box;margin:0}body{width:1800px;height:1300px;background:#eef0ef;color:#1f2426;font-family:Kanit,sans-serif;padding:40px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto 600px 1fr;gap:16px}
+header{grid-column:1/-1;display:flex;align-items:baseline;gap:26px}h1{font-size:66px;line-height:1.2;font-weight:700}header p{font-size:32px}.c{overflow:hidden;position:relative}.c img{position:absolute;height:100%%;left:50%%;transform:translateX(-50%%)}.c span{position:absolute;left:14px;bottom:10px;font-size:21px;color:#fff;background:#0009;padding:1px 10px}.p{grid-column:1/4;grid-row:2}.p img{height:auto;width:100%%;top:50%%;transform:translate(-50%%,-50%%)}
+.t{grid-column:4;grid-row:2;font-size:24px;line-height:1.5;padding:6px 0 0 10px}.t h2{font-size:28px;font-weight:600;margin-bottom:4px}.t p{margin-bottom:26px}.sw{display:flex;gap:8px}.sw i{width:62px;height:44px}</style>
+<header><h1>%s</h1><p style="color:%s">%s</p></header><div class="c p"><img src=t%d.jpg></div><div class=t><h2>ลักษณะ</h2><p>%s</p><h2>พลัง: %s</h2><p>%s</p><div class=sw>%s</div></div>%s'''
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+for i,d in enumerate(D):
+    v=''.join(f'<div class=c><img src=t{i*360+k}.jpg><span>{n}</span></div>' for k,n in ((78,'หน้า'),(228,'เฉียง'),(158,'หลัง'),(268,'ใกล้')))
+    open(f's{i}.html','w').write(C%(d[0],d[2],d[1],i*360+355,d[3],d[4],d[5],''.join(f'<i style="background:{c}"></i>' for c in d[6]),v))
