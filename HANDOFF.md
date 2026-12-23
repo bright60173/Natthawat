@@ -99,3 +99,34 @@ the whole team with real Claude through the Claude Code CLI.
    video export on iPhone Safari.
 5. The owner wants 10/10 clips; send viral reference clips are welcome (TikTok
    blocks automated download, so the owner uploads the video file).
+
+## Fighting game (`fight/`)
+
+"ศึกวันฟ้าแตก": 3D one-on-one fighter against the computer (three.js r128, no build step), with an
+original cast of 6. The owner asked for Avengers: Doomsday characters and Doctor Doom; the game uses
+original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars.js` (cast, moves),
+`world.js` (stages, effects), `audio.js` (synth sound), `game.js` (rules, AI, camera, UI),
+`voice/` (ElevenLabs announcer, Liam). `G.bot=1` makes the computer play both sides for testing.
+- Challenge boss "มณีกาฬ" (original; hand beam, crystal rain, nova) is `CHARS[6]`, only reachable from "ท้าบอสมณีกาฬ". Each character has 3 skill buttons with cooldowns (`CD` in `game.js`).
+- Published page: https://claude.ai/artifact/MhbcUWYCtKtLSPkACniYd3 (update that same link).
+- Skill traits per character are in `trait()` / `start()` in `game.js`; challenge boss has 5 skills, with phase-2 versions named `<skill>2` in `KIT`.
+- `js/post.js` is the HDR picture pipeline (bloom, shockwaves, blur, grade); `fx.el(id,...)` holds each character's element effect; pause menu has a low-quality toggle (`save.eco`).
+- `CHARS[7]` is เซ็นริ, the quantum samurai (original): sword moves in `SWORD`, effects `fx.cut`, `fx.ghost`, `fx.shatter`, screen cut in `post.js`. Selectable order is `PICK`.
+- `fight/film/`: fight film on the game engine. `director.js` = choreography, cameras, captions; `render.js <out> <worker> <workers> 1920 1080` draws frames at 30 fps, last argument `audio` renders the soundtrack (set `THREE` to a local three.min.js if the CDN is blocked).
+- Film v2 (owner disliked the side-on look of v1): `film/anim3d.js` = full-body IK figures moving freely in 3D, sword arcs, hard-edged effects; `film/film2.js` = choreography, cameras, time warp; `render2.js` draws 60 fps (last argument: tick list, `audio`, or `check` for motion jumps/NaN).
+- Episode 2 (`film/ep2.js`, run `EP=ep2 node render2.js ...`): 35 m giants, arena in pieces, thousand blades (`Cloud`), planet and black hole cut in two, teaser of กาลสูญ for episode 3. `Act(i, null, size)` makes a giant.
+- `film/cine.js` (use `EP=cine,ep2`): light shafts, streaks, camera motion blur, per-scene grading keys, nebula sky, fire/shell/helix/wave effects; `hold()` in ep2 = bullet-time orbit.
+
+### หนังสู้ ตอน 3 (จบ) `fight/film/ep3.js`
+- เซ็นริ + เอสเทอร์ (อาจารย์พลังเวลา ไม่แก่ ไม่มีเครา อาวุธคือลูกบาศก์เวลา 8 ชิ้น) สู้กาลสูญ จบแบบชนะแต่เซ็นริเสียสละ เหลือดาบปักไว้
+- เรนเดอร์: `EP=cine,ep3 THREE=... node render2.js <out> <worker> <workers> 1920 1080`
+- เจ้าของบอกว่าเอฟเฟกต์ตอน 2 "รกไปนิดนึง" ตอน 3 จึงลดแสงแฟลร์/ชั้นเอฟเฟกต์ (`CINE.gk`, ฟังก์ชัน `HIT`)
+- `FILM.frz` = หยุดเวลาเอฟเฟกต์, `act.frz` = หยุดตัวละคร, `act.wt` = ย้อนเวลาตัวละคร
+
+### ตอน 3 ฉบับยาว `fight/film/ep3b.js` (3:12 นาที)
+- เจ้าของขอ: กาลสูญเก่งขึ้น ร่างยักษ์แค่ฉากเปิด สู้ 3-4 นาที พลังคือลูกพลังจากมือ คลื่นพลัง กระสุนหมัดเวท; เอสเทอร์สู้เคียงข้างตลอดและเป็นคนเสียสละตอนจบ (เซ็นริรอด)
+- เรนเดอร์: `EP=cine,ep3b ... render2.js`; คิวบู๊เขียนเป็นข้อความสั้นผ่านคลาส `Duel` เช่น `'A dr b .3 .2|V cr h .3 .4 !'` (ใคร ท่า ผล มุมหมุน ระยะดัน, ! = จังหวะใหญ่; ผล b=กัน p=ปะทะ d=หลบ h=โดน w=กำแพงลูกบาศก์)
+- ช่วงที่ไม่มีช็อตกล้องจะถูกอุดอัตโนมัติท้ายไฟล์ และกล้องถอยหนีตัวละครเอง
+- ฉบับตอนจบแพ้: `fight/film/ep3c.js` (3:14) เจ้าของเลือกให้เซ็นริกับเอสเทอร์แพ้: เกือบชนะแล้วพลิก, เริ่มอลังการจบเงียบ, กาลสูญชนะเด็ดขาด เหลือดาบปักบนลาน; หมัดทุกลูกเป็นพลังเวทโปร่งแสงมีวงเวทที่ข้อมือ (เจ้าของขอ)
+- เรนเดอร์เฉพาะบางเฟรม: `LIST=ไฟล์เลขเฟรม` ; หาเฟรมที่มีหมัดด้วยโหมด `fists`, หาจุดตัดกล้องด้วย `cuts`; เสียงแบ่งท่อนด้วย `CHUNK=วินาทีเริ่ม,จบ`
+- ฉบับเร็วและแสงสีเต็มลาน: `fight/film/ep3d.js` (3:03) เจ้าของบอกว่าฉากเร็ว ๆ "แสงสีโหดก็ไม่สุด" จึงเพิ่ม: เวลาช่วงบู๊เร็วขึ้น 1.35 เท่า (`FAST`), คลื่นแสงบนพื้นทุกครั้งที่ปะทะ, เสาแสง 12 ต้น, เส้นความเร็ว, ก้าววาบทิ้งเงา, ตัดกล้องถี่ขึ้น และฉากใหม่เส้นแสงรูปดาวทั้งลาน (`FILM.star`)
