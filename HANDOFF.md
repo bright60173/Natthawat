@@ -144,3 +144,12 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - `CHARS` id `asura` (โหลดหลัง `anim3d`): ใช้ `new Act(CHARS.findIndex(c => c.id === 'asura'))` ได้เหมือนตัวอื่น; `new ShadowArm(ขนาด, ข้าง 1/-1, กำ 1/แบ 0).set(ไหล่, ข้อมือ, ทิศศอก, ทิศฝ่ามือ, ทิศมือ)` เรียกทุกเฟรมเพื่อขยับแขนเงา; `DarkFlame` = ไฟดำ (หันเข้ากล้องและเลื่อน `uniforms.t` เอง)
 - `asurashots.js` = ท่าโพส (`AP`) ฉาก และเอฟเฟกต์ `darkBeam`, `DARKORB` อยู่ใน IIFE และซ่อนฉากเดิม ใช้กับภาพนิ่งเท่านั้น ถ้าจะใช้ในหนังให้คัดลอกฟังก์ชันออกไป
 - เรนเดอร์ภาพ: `THREE=... node fight/film/asurarender.js <out> hero,punch 1920 1080` (ฉาก: hero sheet face punch stomp beam ult)
+
+## ทัวร์นาเมนต์ คู่ที่ 1: ฮายาเตะ vs ดราโกมีร์ (3:00 นาที)
+
+- **ห้ามบอกเจ้าของล่วงหน้าว่าคู่ต่อไปใครชนะ** (เขาอยากลุ้น) คู่นี้จบแล้ว: ฮายาเตะผ่านเข้ารอบ
+- ลำดับไฟล์: `EP=cine,kazechar,asurachar,tourchar,arena,fightkit,inkkit,tour1a,tour1e,tour1b,tour1c,tour1d,tour1` (10,800 เฟรม 60 fps)
+- `arena.js` โคลอสเซียม, `fightkit.js` เครื่องมือฉากสู้ (`FKIT`), `inkkit.js` หมึก/คลื่น/มังกร/ภาพหมึกทั้งจอ (`INK`) ใช้ซ้ำกับคู่ต่อไปได้
+- `tour1.js` ฉากเปิด 8 คน, แสง (`LOOKS`), ท่าของดราโกมีร์; `tour1a` ใบมีดหมึกถึงฝูงนก; `tour1e` ประตูหมึก 8 บานกับรอยฟันร้อยเส้น; `tour1b` โลกหมึก คลื่นยักษ์ เสาหิน ร่างหมึก 4 ตัว; `tour1c` มังกรกลางคืน; `tour1d` สามสี ดาบลม กรอบภาพ ฉากจบ
+- ความเห็นจากคลิปก่อนที่แก้ในคู่นี้: ท่าทางแข็ง (ชั้นสปริงใน `anim3d.js`, `a.flow = 1`) และไฟบางดวงจ้าเกิน (`CINE.soft`)
+- คู่ต่อไป: 2) อุมบรา vs อิโซลด์ 3) กาลสูญ vs แคมปานัส 4) กราวิส vs วิเทรียส
