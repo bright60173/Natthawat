@@ -18,7 +18,7 @@
   window.TOUR = { cloth, SM, HOTM, ms };
 
   // 1 ---- gravity: an empty robe, only eyes inside the hood
-  CHARS.push(base({ id: 'rainam', name: 'ไร้นาม', title: 'น้ำหนักของความว่าง', col: '#ffb14a', rim: 0x6f8cff, fx: 0xffb14a, fx2: 0xfff0cf, stats: [10, 5, 10], body: { s: 1.12, sh: .2, ua: .29, fa: .36, th: .47, sn: .47 },
+  CHARS.push(base({ id: 'rainam', name: 'กราวิส', title: 'น้ำหนักของความว่าง', col: '#ffb14a', rim: 0x6f8cff, fx: 0xffb14a, fx2: 0xfff0cf, stats: [10, 5, 10], body: { s: 1.12, sh: .2, ua: .29, fa: .36, th: .47, sn: .47 },
     build(b, rig) {
       const robe = { c: 0x20306e, c2: 0x0d1538, r: .85 }, robe2 = { c: 0x18265a, c2: 0x080d26, r: .85 }, gold = { c: 0xe0a24a, r: .28, m: 1 }, am = { c: 0xffb14a, e: 3.4 }, iron = { c: 0x14151d, r: .3, m: .8 };
       // hood, dark all the way in
@@ -43,7 +43,7 @@
     } }));
 
   // 2 ---- hell spear: huge horned demon in cracked obsidian armour
-  CHARS.push(base({ id: 'lokan', name: 'โลกันต์', title: 'หอกไฟนรก', col: '#ff5a1c', rim: 0xff7a3a, fx: 0xff5a1c, fx2: 0xffd24a, stance: 'st_boss', stats: [10, 6, 9], body: { s: 1.3, sh: .245, ua: .33, fa: .32, th: .46, sn: .46, to: 1.03 },
+  CHARS.push(base({ id: 'lokan', name: 'อิกนาร์', title: 'หอกไฟนรก', col: '#ff5a1c', rim: 0xff7a3a, fx: 0xff5a1c, fx2: 0xffd24a, stance: 'st_boss', stats: [10, 6, 9], body: { s: 1.3, sh: .245, ua: .33, fa: .32, th: .46, sn: .46, to: 1.03 },
     build(b, rig) {
       const ob = { c: 0x1b1414, r: .32, m: .55 }, ob2 = { c: 0x2c1c18, r: .4, m: .5 }, br = { c: 0x9a5a2a, r: .34, m: 1 }, lava = { c: 0xff5414, e: 3 }, yel = { c: 0xffc23a, e: 3.4 }, bone = { c: 0xd9c3a0, c2: 0x6a4a34, r: .5 }, hrn = { c: 0x2a1c18, r: .4 };
       b.torso(ob, 1.28, 1, 1.02, 1.05).arms(ob, ob2, 1.22, 1.08).legs(ob, ob2, 1.18, 1.1).fists(ob2, 1.3).feet(ob2, 1.25);
@@ -63,7 +63,7 @@
     } }));
 
   // 3 ---- ink: tall painter with a giant brush, paper charm where the face should be
-  CHARS.push(base({ id: 'molong', name: 'โม่หลง', title: 'ผู้วาดมังกร', col: '#20242c', rim: 0xdfe8f2, fx: 0x101318, fx2: 0xffffff, stats: [7, 8, 10], body: { s: 1.12, sh: .168, ua: .29, fa: .28, th: .49, sn: .49 },
+  CHARS.push(base({ id: 'molong', name: 'ดราโกมีร์', title: 'ผู้วาดมังกร', col: '#20242c', rim: 0xdfe8f2, fx: 0x101318, fx2: 0xffffff, stats: [7, 8, 10], body: { s: 1.12, sh: .168, ua: .29, fa: .28, th: .49, sn: .49 },
     build(b, rig) {
       const pap = { c: 0xf2efe6, c2: 0xd9d6cc, r: .85 }, ink = { c: 0x0d0f14, r: .22 }, inkc = { c: 0x14171e, r: .6 }, red = { c: 0xb5261e, r: .6 }, gold = { c: 0xcfa04a, r: .3, m: 1 }, skin = { c: 0xb9bec4, r: .6 }, paper = { c: 0xf0dfae, r: .9 }, inp = { c: 0x8d8b84, r: 1 };
       b.torso(pap, .9, .84, .92, .95).legs(inkc, inkc, .8).fists(skin, .78).feet(ink, .85); b.pair(new THREE.CylinderGeometry(.062, .075, .3, 16), pap, 'a', [0, -.13, 0]).pair(sph(.066), pap, 'a', [0, .01, 0]);
@@ -80,7 +80,7 @@
     } }));
 
   // 4 ---- soul chains: woman in sea-green armour, chains and a hooked blade
-  CHARS.push(base({ id: 'rewadee', name: 'เรวดี', title: 'ผู้ล่ามวิญญาณ', col: '#3fe0c0', rim: 0x7ff5dc, fx: 0x3fe0c0, fx2: 0xe6fff8, stats: [7, 10, 8], body: { s: 1.0, sh: .158, hip: .092, ua: .27, fa: .25, th: .49, sn: .48 },
+  CHARS.push(base({ id: 'rewadee', name: 'อิโซลด์', title: 'ผู้ล่ามวิญญาณ', col: '#3fe0c0', rim: 0x7ff5dc, fx: 0x3fe0c0, fx2: 0xe6fff8, stats: [7, 10, 8], body: { s: 1.0, sh: .158, hip: .092, ua: .27, fa: .25, th: .49, sn: .48 },
     build(b, rig) {
       const suit = { c: 0x10262b, r: .55 }, arm = { c: 0x1f6b66, r: .3, m: .75 }, arm2 = { c: 0x174b4d, r: .35, m: .7 }, sil = { c: 0xc3d0d2, r: .28, m: 1 }, glow = { c: 0x46f0cc, e: 3 }, skin = { c: 0xd9b49a, r: .55 }, hair = { c: 0xa9c9c2, r: .45 }, cl = { c: 0xb4c6c1, c2: 0x6d958d, r: .85 };
       b.torso(suit, .82, .74, .95, .9, 1).arms(suit, suit, .68).legs(suit, suit, .84).fists(suit, .74).feet(arm2, .8);
@@ -102,7 +102,7 @@
   // 5 ---- great bell: living bronze statue that carries its bell
   const BELL = [[.03, .60], [.13, .585], [.20, .54], [.235, .46], [.25, .30], [.27, .14], [.315, .03], [.345, 0], [.33, -.012], [.29, .03], [.24, .15], [.22, .3], [.2, .45], [.1, .54], [.001, .55]];
   window.TOUR.bell = (s = 1) => { const g = new THREE.Group(), bz = SM({ color: 0xa8752f, metalness: 1, roughness: .34, side: 2, envMapIntensity: 1 }), gr = SM({ color: 0x3f7d68, metalness: .5, roughness: .6 }); g.add(ms(new THREE.LatheGeometry(BELL.map(p => new THREE.Vector2(p[0], p[1])), 48), bz)); for (const [y, r, t] of [[.50, .222, .010], [.40, .247, .008], [.20, .263, .010], [.055, .305, .012]]) g.add(ms(new THREE.TorusGeometry(r, t, 8, 48), gr, [0, y, 0], [90, 0, 0])); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; for (const y of [.445, .335]) g.add(ms(new THREE.SphereGeometry(.0135, 8, 6), bz, [Math.sin(a) * .246, y, Math.cos(a) * .246])); } g.add(ms(new THREE.TorusGeometry(.055, .018, 8, 24), gr, [0, .64, 0])); for (let i = 0; i < 4; i++) { const a = i * 1.571; g.add(ms(new THREE.CylinderGeometry(.045, .045, .02, 20), gr, [Math.sin(a) * .262, .27, Math.cos(a) * .262], [90, 0, -a / D2R].map((q, j) => j === 1 ? a / D2R : j === 2 ? 0 : q))); } g.scale.setScalar(s); return g; };
-  CHARS.push(base({ id: 'kangsadan', name: 'กังสดาล', title: 'ระฆังสะเทือนฟ้า', col: '#d99a3a', rim: 0xffd79a, fx: 0xffc062, fx2: 0xfff3d6, stance: 'st_heavy', stats: [10, 4, 9], body: { s: 1.18, sh: .25, hip: .115, ua: .3, fa: .29, th: .42, sn: .42, to: 1.05 },
+  CHARS.push(base({ id: 'kangsadan', name: 'แคมปานัส', title: 'ระฆังสะเทือนฟ้า', col: '#d99a3a', rim: 0xffd79a, fx: 0xffc062, fx2: 0xfff3d6, stance: 'st_heavy', stats: [10, 4, 9], body: { s: 1.18, sh: .25, hip: .115, ua: .3, fa: .29, th: .42, sn: .42, to: 1.05 },
     build(b, rig) {
       const bz = { c: 0x7c5226, r: .42, m: 1 }, bz2 = { c: 0xb8863e, r: .32, m: 1 }, pat = { c: 0x3f7d68, r: .65, m: .4 }, mar = { c: 0x7a2a22, c2: 0x4a1512, r: .85 }, och = { c: 0xb06f22, c2: 0x6e4214, r: .9 }, wood = { c: 0x3a2116, r: .55 }, gl = { c: 0xffd27a, e: 3 };
       b.torso(bz, 1.34, 1.42, 1.3, 1.22).arms(bz, bz, 1.32, 1.1).legs(mar, mar, 1.3, 1).fists(bz2, 1.35).feet(bz, 1.25);
@@ -120,7 +120,7 @@
     } }));
 
   // 6 ---- mirror: faceless body of polished glass
-  CHARS.push(base({ id: 'panngao', name: 'พันเงา', title: 'กระจกไร้หน้า', col: '#cfd8ff', rim: 0xc9d4ff, fx: 0xb9c8ff, fx2: 0xffffff, stats: [7, 9, 9], body: { s: 1.05, sh: .175, ua: .29, fa: .28, th: .49, sn: .48 },
+  CHARS.push(base({ id: 'panngao', name: 'วิเทรียส', title: 'กระจกไร้หน้า', col: '#cfd8ff', rim: 0xc9d4ff, fx: 0xb9c8ff, fx2: 0xffffff, stats: [7, 9, 9], body: { s: 1.05, sh: .175, ua: .29, fa: .28, th: .49, sn: .48 },
     build(b, rig) {
       const mir = { c: 0xb4bedb, r: .08, m: 1 }, mir2 = { c: 0x6f7cab, r: .1, m: 1 }, dk = { c: 0x232840, r: .12, m: 1 }, vi = { c: 0xa98cff, e: 2.6 }, pk = { c: 0xff9ad8, e: 2 };
       b.torso(mir2, .98, .74, .84, .92).arms(mir2, mir, .74, .95).legs(mir2, mir, .86, .95).fists(mir2, .82).feet(mir2, .84);

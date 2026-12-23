@@ -135,5 +135,5 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 
 ### Tournament (next series)
 - Owner wants a 3-round knockout, 8 fighters: Hayate + Kalasoon (kept) + 6 new ones. No other game characters. Champion: chosen by us, do NOT reveal it to the owner beforehand. Owner asked to see pictures of the 6 new fighters first, clips only after approval.
-- New fighters are in `fight/film/tourchar.js`: `rainam` ไร้นาม (gravity, empty robe), `lokan` โลกันต์ (hell spear), `molong` โม่หลง (ink dragon), `rewadee` เรวดี (soul chains), `kangsadan` กังสดาล (great bell), `panngao` พันเงา (mirror clones). Names are proposals, not yet approved.
+- New fighters are in `fight/film/tourchar.js`: `rainam` กราวิส (gravity, empty robe), `lokan` อิกนาร์ (hell spear), `molong` ดราโกมีร์ (ink dragon), `rewadee` อิโซลด์ (soul chains), `kangsadan` แคมปานัส (great bell), `panngao` วิเทรียส (mirror clones). Owner asked for European-style names (ids in the code keep the old names); these are proposals.
 - Pictures: `EP=cine,tourchar,toursheet node render2.js <out> 0 1 1920 1080 <ticks>` with ticks i*360 + 78/158/228/268/355, then `sheet/mk.py` and `sheet/shot.js` run from the folder with the pictures.
