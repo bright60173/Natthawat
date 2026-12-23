@@ -232,4 +232,6 @@ window.EPISODE = H => {
   // he walks away under the leaves
   const TW = TF + 76; K.r(TW + 14, 0, -13.6).r(TW + 200, 0, -1); K.k(TW + 14, P.stand); shot(TW - 2, TW + 72, u => ({ p: [lerp(-2.2, -1.6, u), lerp(.4, .55, u), lerp(-7.6, -5.6, u)], t: [0, lerp(2, 1.8, u), -16], f: 46, r: lerp(-.04, .02, u) })); shot(TW + 72, TW + 124, u => ({ p: [lerp(.55, .3, sm(u)), 1.62, K.p.z + lerp(1.5, 1.0, u)], t: [0, 1.66, K.p.z], f: 38, r: lerp(.04, 0, u) })); on(TW + 100, () => { shing(); lit = 4; drum(1.3); });
   const TZ = TW + 116; O.push({ a: TZ, b: TZ + 7, k: 'b', f: u => u }, { a: TZ + 7, b: 1e6, k: 'b', f: () => 1 }); on(TZ + 5, () => { drum(1.6); boomS(); FILM.quiet = 1; }); FILM.END = TZ + 9; FILM.endf = 192; FILM.title = 'ฮายาเตะ<i>แม้แต่กาลเวลาก็มองไม่ทัน</i>'; FILM.marks = MK;
+  // no gap between two shots: the earlier one holds until the next begins
+  { const C = FILM.cam.slice().sort((a, b) => a[0] - b[0]); let m = C[0]; for (const q of C) { if (q[0] > m[1] + 1e-6 && m[1] < FILM.END) { const p = m; FILM.cam.push([p[1], q[0], () => p[2](1)]); } if (q[1] > m[1]) m = q; } }
 };
