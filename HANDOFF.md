@@ -162,3 +162,13 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - เรนเดอร์: `EP=cine,kazechar,asurachar,tourchar,arena,fightkit,inkkit,flow2,umbkit,tour2a,tour2b,tour2c,tour2w,tour2d,tour2`
   ทำที่ 1280x720 60fps (~4 เฟรม/วินาที รวม 4 worker) แล้วขยายเป็น 1080p เพราะเจ้าของให้เวลา 50 นาที
 - คู่ต่อไป: 3) กาลสูญ vs แคมปานัส 4) กราวิส vs วิเทรียส
+
+## ทัวร์นาเมนต์ คู่ที่ 3: กาลสูญ vs แคมปานัส (1:41 นาที)
+- ผู้ชนะ: กาลสูญ แบบเด็ดขาด ไม่มีพลิก (ความลับ ห้ามบอกเจ้าของก่อนดู)
+- ไฟล์: `bellkit.js` (`BKIT`: เสียงระฆัง คลื่นเสียง กำปั้นยักษ์ `X.fist`/`X.fists` ประตู `X.door` ระฆังยักษ์ 8 ใบ `X.GB` โลกในระฆัง `X.inside`),
+  `tour3_head.js` + `mk3.py` → `tour3.js` (แก้ที่ head แล้วรัน `python3 mk3.py`), ฉาก `tour3a` (เปิดถึงร้อยประตู), `tour3b` (งูระฆัง โซ่ สุริยะดำ ระฆังครอบ),
+  `tour3c` (โลกในระฆัง: ระฆัง 8 ใบ, คลื่นกำปั้น, ร่างวิญญาณยักษ์, สู้บนระฆังแกว่ง, หมัดเดียวทะลุ 12 ประตู, จบ)
+- เรนเดอร์: `EP=cine,kazechar,asurachar,tourchar,arena,fightkit,flow2,bellkit,tour3a,tour3b,tour3c,tour3` 6,088 เฟรม 60 fps
+  ที่ 1280x720 แล้วขยายเป็น 1080p (เจ้าของให้เวลา 50 นาที)
+- `render2.js ... check` พิมพ์เลขเฟรมที่แต่ละฉากเริ่มแล้ว; กำปั้นที่ใส่เองต้องมี `t0: FILM.t` ไม่งั้นมองไม่เห็น
+- คู่ต่อไป: 4) กราวิส vs วิเทรียส แล้วรอบรองชนะเลิศ
