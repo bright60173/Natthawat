@@ -137,3 +137,10 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - Owner wants a 3-round knockout, 8 fighters: Hayate + Kalasoon (kept) + 6 new ones. No other game characters. Champion: chosen by us, do NOT reveal it to the owner beforehand. Owner asked to see pictures of the 6 new fighters first, clips only after approval.
 - New fighters are in `fight/film/tourchar.js`: `rainam` กราวิส (gravity, empty robe), `umbra` อุมบรา (darkness and shadow, replaces the fire spear fighter อิกนาร์; rebuilt from the owner's own pictures; `rig.sarm` four shadow arms with `.set(upperDir, foreDir, curl)`, `rig.armPose('open'|'guard')`, `rig.arms4(bool)`), `molong` ดราโกมีร์ (ink dragon), `rewadee` อิโซลด์ (soul chains), `kangsadan` แคมปานัส (great bell), `panngao` วิเทรียส (mirror clones). Owner asked for European-style names (ids in the code keep the old names); these are proposals.
 - Pictures: `EP=cine,tourchar,toursheet node render2.js <out> 0 1 1920 1080 <ticks>` with ticks i*360 + 78/158/228/268/355, then `sheet/mk.py` and `sheet/shot.js` run from the folder with the pictures.
+
+### ตัวร้ายใหม่ อสุรเงา (`fight/film/asurachar.js`)
+- โมเดลต้นฉบับ ถ้า `umbra` ใน `tourchar.js` สร้างตามภาพของตัวนี้ ให้ถามเจ้าของก่อนว่าจะใช้ตัวไหน
+- เจ้าของเลือกเอง: ตัวร้ายธาตุมืด+เงา สายหมัดหนัก มีแขนเงายักษ์ 4 แขน ท่า หมัดหกกร / เหยียบเงา / คลื่นทมิฬ / ไม้ตายหมัดกลืนตะวัน ตอนนี้มีแค่โมเดลกับภาพนิ่ง ยังไม่ได้ทำท่าเคลื่อนไหว เจ้าของยังไม่ได้ติชมหน้าตา
+- `CHARS` id `asura` (โหลดหลัง `anim3d`): ใช้ `new Act(CHARS.findIndex(c => c.id === 'asura'))` ได้เหมือนตัวอื่น; `new ShadowArm(ขนาด, ข้าง 1/-1, กำ 1/แบ 0).set(ไหล่, ข้อมือ, ทิศศอก, ทิศฝ่ามือ, ทิศมือ)` เรียกทุกเฟรมเพื่อขยับแขนเงา; `DarkFlame` = ไฟดำ (หันเข้ากล้องและเลื่อน `uniforms.t` เอง)
+- `asurashots.js` = ท่าโพส (`AP`) ฉาก และเอฟเฟกต์ `darkBeam`, `DARKORB` อยู่ใน IIFE และซ่อนฉากเดิม ใช้กับภาพนิ่งเท่านั้น ถ้าจะใช้ในหนังให้คัดลอกฟังก์ชันออกไป
+- เรนเดอร์ภาพ: `THREE=... node fight/film/asurarender.js <out> hero,punch 1920 1080` (ฉาก: hero sheet face punch stomp beam ult)
