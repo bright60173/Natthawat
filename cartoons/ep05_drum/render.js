@@ -1,0 +1,12 @@
+// node render.js still <dir> t1,t2 | video <out.mp4> t0 t1 | env SCALE=0.5 FPS=60
+const L=require('./lib.js'),{createCanvas,W,H,S,NC}=L,fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+for(const f of fs.readdirSync(path.join(__dirname,'fonts')))if(/ttf|otf|woff2?/.test(f))NC.GlobalFonts.registerFromPath(path.join(__dirname,'fonts',f),'K'+f.match(/(\d{3})/)[1]+(/thai/.test(f)?'':'L'));
+const film=require('./film.js'),k=+(process.env.SCALE||1),FPS=+(process.env.FPS||60);const c=createCanvas(W*k,H*k),x=c.getContext('2d');
+const b1=createCanvas(135,240),y1=b1.getContext('2d'),b2=createCanvas(135,240),y2=b2.getContext('2d');
+const vg=createCanvas(270,480),v=vg.getContext('2d');{const g=v.createRadialGradient(135,215,130,135,230,330);g.addColorStop(0,'rgba(5,3,20,0)');g.addColorStop(1,'rgba(5,3,20,.55)');v.fillStyle=g;v.fillRect(0,0,270,480)}
+function frame(t){S.x=x;x.setTransform(k,0,0,k,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,W,H);const o=film.scene(t)||{};x.setTransform(k,0,0,k,0,0);
+ y1.globalCompositeOperation='source-over';y1.drawImage(c,0,0,135,240);y1.globalCompositeOperation='multiply';y1.drawImage(b1,0,0);y1.drawImage(b1,0,0);y2.globalCompositeOperation='source-over';y2.fillStyle='#000';y2.fillRect(0,0,135,240);y2.filter='blur(4px)';y2.drawImage(b1,0,0);y2.filter='none';
+ x.globalCompositeOperation='lighter';x.globalAlpha=o.bloom??.55;x.imageSmoothingQuality='medium';x.drawImage(b2,0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(vg,0,0,W,H);film.over(t);return c}
+const[,,mode,out,a,b]=process.argv;
+(async()=>{if(mode=='still'){fs.mkdirSync(out,{recursive:true});for(const t of a.split(',').map(Number))fs.writeFileSync(`${out}/${t.toFixed(2).padStart(6,'0')}.png`,frame(t).toBuffer('image/png'))}
+else{const p=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${W*k}x${H*k}`,'-r',FPS,'-i','-','-c:v','libx264','-preset','veryfast','-crf',k<1?22:12,'-threads','1','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});const n0=Math.round(+a*FPS),n1=Math.round(+b*FPS),t0=Date.now();for(let i=n0;i<n1;i++){const d=Buffer.from(frame(i/FPS).data());if(!p.stdin.write(d))await new Promise(r=>p.stdin.once('drain',r));if((i-n0)%120==0)console.log(i-n0,((Date.now()-t0)/1000).toFixed(1))}p.stdin.end();await new Promise((r,j)=>p.on('close',c=>c?j(c):r()));console.log('done')}})().catch(e=>{console.error(e);process.exit(1)});
