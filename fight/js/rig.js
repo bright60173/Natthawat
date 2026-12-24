@@ -208,9 +208,10 @@ class Ribbon {
       const p = this.p[i]; v.subVectors(p, this.q[i]).multiplyScalar(.93); this.q[i].copy(p); p.add(v);
       p.y -= .0032 * st * (o.g === undefined ? 1 : o.g); const wv = Math.sin(this.t * 3.1 + i * .8) * .0011 + Math.sin(this.t * 7 + i * 1.7) * .0005; p.addScaledVector(out, (.0013 + wv) * st); p.addScaledVector(S, wv * .7 * st);
     }
+    const fl = this.rig.fl === undefined ? .02 : this.rig.fl;
     for (let k = 0; k < 4; k++) {
       this.p[0].copy(A); for (let i = 1; i < n; i++) { const a = this.p[i - 1], c = this.p[i]; v.subVectors(c, a); const d = v.length() || 1e-5, f = (d - L) / d; if (i === 1) c.addScaledVector(v, -f); else { c.addScaledVector(v, -f * .6); a.addScaledVector(v, f * .4); } }
-      for (let i = 1; i < n; i++) { const p = this.p[i]; if (p.y < .02) p.y = .02; v.subVectors(p, A); const d = v.dot(out), mn = Math.min(.05, i * .02); if (d < mn && !o.free) p.addScaledVector(out, mn - d); }
+      for (let i = 1; i < n; i++) { const p = this.p[i]; if (p.y < fl) p.y = fl; v.subVectors(p, A); const d = v.dot(out), mn = Math.min(.05, i * .02); if (d < mn && !o.free) p.addScaledVector(out, mn - d); }
     }
     this.p[0].copy(A);
     const arr = this.pos.array, T = new V3(), W = new V3(), N = new V3();
