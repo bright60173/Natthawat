@@ -171,7 +171,9 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - เรนเดอร์: `EP=cine,kazechar,asurachar,tourchar,arena,fightkit,flow2,bellkit,tour3a,tour3b,tour3c,tour3` 6,088 เฟรม 60 fps
   ที่ 1280x720 แล้วขยายเป็น 1080p (เจ้าของให้เวลา 50 นาที)
 - `render2.js ... check` พิมพ์เลขเฟรมที่แต่ละฉากเริ่มแล้ว; กำปั้นที่ใส่เองต้องมี `t0: FILM.t` ไม่งั้นมองไม่เห็น
-- คู่ต่อไป: 4) กราวิส vs วิเทรียส แล้วรอบรองชนะเลิศ
+- รอบแรกครบ 4 คู่และจับฉลากแล้ว · รอบรองคู่ที่ 1 (อุมบรา vs ฮายาเตะ): `fight/film/semi1_head.js` + `semi1a/b/c/c2/d/e.js`
+  (`mk5.py` สร้าง `semi1.js`) ลำดับ EP: cine,kazechar,asurachar,tourchar,arena,fightkit,inkkit,flow2,umbkit,semi1a,semi1b,semi1c,semi1c2,semi1d,semi1e,semi1
+- คู่ต่อไป: รอบรองคู่ที่ 2 กราวิส vs กาลสูญ (รอเจ้าของสั่ง) ความเร็วช็อตปรับที่ PACE/LO ใน `semi1_head.js`
 
 ## ทัวร์นาเมนต์ คู่ที่ 4: กราวิส vs วิเทรียส (ฉบับแก้ 3:34 นาที)
 - เครื่องมือกลาง `fight/film/gravkit.js` (หลุมดำ เงาสะท้อนบนน้ำ บานกระจก ฝูงเศษกระจก แผ่นพื้นลอย หิน คาไลโดสโคป)
