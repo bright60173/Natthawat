@@ -129,5 +129,5 @@ window.EPISODE = H => {
   on(2620, () => { boom(); choir(6, .14); crowd(6, .3); cheer = 1; swish(.8); });
   FILM.endf = 300;
   const n = k => WHO[ORDER[k]][0];
-  FILM.title = '<i>รอบรองชนะเลิศ</i>' + n(0) + ' พบ ' + n(1) + '<br>' + n(2) + ' พบ ' + n(3);
+  FILM.title = '<div style="position:static;background:rgba(20,16,44,.92);padding:36px 110px 44px;color:#fff;border-top:6px solid #f2d9a0;border-bottom:6px solid #f2d9a0"><i style="display:block;margin:0 0 14px;color:#f2d9a0">รอบรองชนะเลิศ</i>' + n(0) + ' พบ ' + n(1) + '<br>' + n(2) + ' พบ ' + n(3) + '</div>';
 };
