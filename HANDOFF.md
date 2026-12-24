@@ -173,8 +173,8 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - `render2.js ... check` พิมพ์เลขเฟรมที่แต่ละฉากเริ่มแล้ว; กำปั้นที่ใส่เองต้องมี `t0: FILM.t` ไม่งั้นมองไม่เห็น
 - รอบแรกครบ 4 คู่และจับฉลากแล้ว · รอบรองคู่ที่ 1 (อุมบรา vs ฮายาเตะ): `fight/film/semi1_head.js` + `semi1a/b/c/c2/d/e.js`
   (`mk5.py` สร้าง `semi1.js`) ลำดับ EP: cine,kazechar,asurachar,tourchar,arena,fightkit,inkkit,flow2,umbkit,semi1a,semi1b,semi1c,semi1c2,semi1d,semi1e,semi1
-- รอบรองคู่ที่ 2 (กราวิส vs กาลสูญ): `fight/film/semi2_head.js` + `semi2a/b/c/cc/d/dd/e.js` (`mk6.py` สร้าง `semi2.js`) ลำดับ EP:
-  cine,kazechar,asurachar,tourchar,arena,fightkit,flow2,bellkit,gravkit,semi2a,semi2b,semi2c,semi2cc,semi2d,semi2dd,semi2e,semi2
+- รอบรองคู่ที่ 2 (กราวิส vs กาลสูญ): `fight/film/semi2_head.js` + `semi2a/b/c/cc/d/dc/dd/e.js` (`mk6.py` สร้าง `semi2.js`) ลำดับ EP:
+  cine,kazechar,asurachar,tourchar,arena,fightkit,flow2,bellkit,gravkit,semi2a,semi2b,semi2c,semi2cc,semi2d,semi2dc,semi2dd,semi2e,semi2
 - คู่ต่อไป: ชิงชนะเลิศ (รอเจ้าของสั่ง) จังหวะเร็วสลับช้าปรับที่ PACE/LO และ `ramp` ในไฟล์ head
 
 ## ทัวร์นาเมนต์ คู่ที่ 4: กราวิส vs วิเทรียส (ฉบับแก้ 3:34 นาที)
