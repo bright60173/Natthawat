@@ -184,10 +184,10 @@ original characters instead. Files: `js/rig.js` (skeleton, poses, cloth), `chars
 - เรนเดอร์: 12,826 เฟรม (ฉบับแรก 9,894) 60 fps ที่ 1920x1080 แท้, เสียงแบ่งก้อนละ 15 วินาทีด้วย `CHUNK=เริ่ม,จบ`
 - ข้อควรระวัง: closure ที่ทำงานทีหลังห้ามใช้ตัวแปร `t` ที่เปลี่ยนได้ ต้องเก็บเป็น const ก่อน
 
-## ทัวร์นาเมนต์ รอบชิงชนะเลิศ: ฮายาเตะ vs กราวิส (3:42 นาที)
+## ทัวร์นาเมนต์ รอบชิงชนะเลิศ: ฮายาเตะ vs กราวิส (4:01 นาที)
 - ห้ามบอกผู้ชนะในแชตหรือคำบรรยายคลิปก่อนเจ้าของดู
-- ไฟล์: `fight/film/final_head.js` + `final1.js`…`final12.js` (`mk7.py` สร้าง `final.js`), เครื่องมือ `finkit.js` และ `finfx.js`
-- ลำดับ EP: cine,kazechar,asurachar,tourchar,arena,fightkit,flow2,bellkit,gravkit,finkit,finfx,final1,…,final12,final
+- ไฟล์: `fight/film/final_head.js` + `final1.js`…`final14.js` (`mk7.py` สร้าง `final.js`), เครื่องมือ `finkit.js` และ `finfx.js`
+- ลำดับ EP: cine,kazechar,asurachar,tourchar,arena,fightkit,flow2,bellkit,gravkit,finkit,finfx,final1,…,final11,final13,final14,final12,final
 - เรนเดอร์: `render2.js <out> <worker> <workers> 1920 1080` (ตัวแปร `MIN`/`MAX` กำหนดช่วงเฟรม) เสียง: `CHUNK=a,b … 320 180 audio`
 - `finfx.js` เพิ่ม: `gale`/`thrust` (คลื่นแทงลม), `scar`/`hurt`/`quake` (ดาเมจ), `motes` (ละอองแสง), `nocti` (น้ำเรืองแสง),
   `crown` (มงกุฎน้ำ), `galaxy`, `rays`, `path` (กล้องไหลไม่ตัด), `beats` (เวลาของแต่ละหมัดใน `brawl`)
