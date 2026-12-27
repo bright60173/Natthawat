@@ -1,0 +1,7 @@
+'use strict';
+// The final (4): both as they really are, ten steps apart, in a sky that is still cut in two. everything he has goes round, and comes back.
+FN.push(XX => { const { C, V, W, AR, X, D, S, P, look, setW, put, warp, boom, gb, wb, press, glide, ridef, flow, pan, near, duo, cam3, orb3, pair, WIDE, trench, charge, cheer, crowdS, MK, SL, CR, GO, RD, KS, TI, slash, cres, cresM, cresQ, tornado, on, slow, stop, WH, H1, add3, O, snd, drum, boomS, choir, shing, click, cutS, bell, gustS, blow, L3, ghost, HIT, PS, LK, KP2, mv, stay, fresh, AIR, swing, pose, tp, marks, FAST, IMP, crash, suckS, RUPT, BLAST, on2, roar, ticks, breeze, swirl, MB, slice, bake, PCS, brawl, seq, storm, ST, cubes, frac, bend, shear, jumpTo, trail, clang, thud, walk, HV, hurl, split, Q, gale, thrust, scar, quake, nocti, motes, MO, rays } = FNX(XX); let t = XX.t;
+  const T = t; MK.forms = T; WIDE.push([T, T + 1400]); XX.F.gap = 0; on(T, () => { FILM.quiet = 0; gustS(3, 1); }); V.gnd(T, -90); C.gnd(T, -90);
+  const r = XX.range(T, { base: z => v3(2.2 * Math.sin((z - T) * .012), 3.6 + .9 * Math.sin((z - T) * .017), -1.5 + 2 * Math.sin((z - T) * .009)), air: 1, sep: 9.2, hw: .005, tilt: z => .16 * Math.sin((z - T) * .02) });
+  let z = r.binary(T + 12, { out: 'h' }); z = r.cage(z + 2, { out: 'h' }); z = r.swords(z + 2, { out: 'h' }); z = r.saw(z + 2, { n: 3, out: 'c' }); const E = r.shut(z + 4); XX.t = E;
+});
