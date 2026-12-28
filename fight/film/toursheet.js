@@ -46,6 +46,6 @@ window.EPISODE = H => {
   });
   // whole cast in one line, for the lineup picture
   FILM.moved = s => { CINE.move(s); const c = POST.cu; c.gs.value.set(1, 1, 1); c.gh.value.set(1, 1, 1); c.sa.value = 1.06; c.ct.value = .22; c.bm.value = back.visible ? .06 : .03; CINE.ray = 0; CINE.streak = back.visible ? .02 : 0; CINE.mb = 0; CINE.gk = 0; back.position.copy(cam.position); }; FILM.sunC = () => cur ? cur.c : TT; FILM.tick = () => { };
-  if (window.SHEETCAST) { const T = NT * CAST.length, X = [-7.3, -5.35, -3.2, -1.0, 1.2, 3.05, 4.7, 6.35, 7.95, 9.2]; CAST.forEach((C, i) => C.act.r(T - 1, 0, 0, C.y || 0).r(T, X[i] - .95, 0, 0).k(T - 1, C.pw).k(T, C.st).face(T - 1, 0).face(T, 0)); on(T, () => { FILM.acts.forEach(a => a.show(false)); CAST.forEach(C => C.act.show(true)); cur = CAST[0].act; pal(false, { dim: 0x5c6270 }); }); shot(T, T + 90, () => ({ p: [0, 2.0, 27], t: [0, 1.50, 0], f: 16.4 })); }
+  if (window.SHEETCAST) { const T = NT * CAST.length, X = [-7.3, -5.35, -3.2, -1.0, 1.2, 3.05, 4.7, 6.35, 7.95, 9.2]; CAST.forEach((C, i) => C.act.r(T - 1, 0, 0, C.y || 0).r(T, X[i] - .95, 0, 0).k(T - 1, C.pw).k(T, C.ln || C.st).face(T - 1, 0).face(T, 0)); on(T, () => { FILM.acts.forEach(a => a.show(false)); CAST.forEach(C => C.act.show(true)); cur = CAST[0].act; pal(false, { dim: 0x5c6270 }); }); shot(T, T + 90, () => ({ p: [0, 2.0, 27], t: [0, 1.50, 0], f: 16.4 })); }
   FILM.END = NT * CAST.length + (window.SHEETCAST ? 90 : 0); FILM.endf = 1; FILM.title = ' ';
 };
