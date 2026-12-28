@@ -34,6 +34,6 @@ FN.push(XX => { const { C, V, W, AR, X, D, S, P, look, setW, put, warp, boom, gb
   cam3(A3, A4, u => { const e = sm(u), a = lerp(.35, -.3, e); return { p: [Math.sin(a) * lerp(6.4, 4.8, e) - 1.4, lerp(1.0, .7, e), 6 + Math.cos(a) * lerp(6.4, 4.8, e)], t: [-1.4, lerp(3.4, 2.2, e), 6 - 2 * (1 - e)], f: lerp(72, 66, e), r: lerp(.06, -.10, u) }; });
   // he closes his hands
   on(A4, () => { X.hum(1.2, 1.8, 28); suckS(.7); snd(z => { for (let i = 0; i < 7; i++) AU.noise(z + i * .09, .07, 5200 + 300 * i, 4, .4, 'highpass'); }); }); on(A5 - 12, () => { X.hum(.2, .1, 30); FILM.quiet = 1; }); cam3(A4, A5 + 2, u => { const e = sm(u); return { p: [lerp(.42, .22, e), lerp(1.72, 1.62, e), lerp(2.5, 2.0, e)], t: [.0, lerp(1.50, 1.52, e), .2], f: 48, r: lerp(-.03, .0, u) }; });
-  on(A5 - 3, () => { const p = GB.g.position; E3.star(p.clone(), .5, WH, 6, 9);  });
+  on(A5 - 3, () => { const p = GB.g.position; E3.star(p.clone(), .13, WH, 6, 9);  });
   on(A5 + .5, () => { voidOff(); Cg.show(false); C.show(true); V.show(true); U.dk.value = 0; X.lakeM.visible = false; X.RF.on = 0; }); PS.set(V, [0, 6, 0]); PS.set(C, [0, 0, 0]); XX.t = A5;
 });
