@@ -47,7 +47,7 @@ window.EPISODE = H => {
 
   // ==== 5. every direction at once  748-990
   const G2 = guards[1], g2 = G2.position, R2 = G2.rotation.y, f2 = v3(Math.sin(R2), 0, Math.cos(R2)), s2 = v3(f2.z, 0, -f2.x), ONB = 96, OB = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: hot(0xfff0c4, 5), fog: false }), ONB); OB.frustumCulled = false; OB.count = 0; scene.add(OB);
-  K.r(747, bk.x, bk.z).r(748, 0, 0); K.face(748, 0); K.k(740, p.stand).k(762, p.palm).k(836, p.palm).k(846, p.close).k(985, p.close); on(748, () => { K.pp = null; K.lp0 = null; });
+  K.r(747, bk.x, bk.z).r(748, 0, 0); K.face(748, 0); K.k(740, p.stand).k(762, p.palm).k(836, p.palm).k(846, p.close).k(985, p.close); on(748, () => { K.pp = null; K.lp0 = null; K.fresh = undefined; });
   const op = i => { const a = i * 2.39996, y = .06 + .9 * (i + .5) / ONB, r = Math.sqrt(1 - y * y), D = 15 + 8 * R1(i); return v3(Math.sin(a) * r * D, 1.5 + y * D, Math.cos(a) * r * D); }, tg = i => v3(g2.x + (R1(i + .1) - .5) * 1.6, 1 + 5 * R1(i + .5), g2.z + (R1(i + .7) - .5) * 1.6);
   ticks.push(t => { let c = 0; if (t > 758 && t < 930) for (let i = 0; i < ONB; i++) { const k = eOut((t - 762 - i * .55) / 8) * (1 - sm((t - 880 - 20 * R1(i)) / 16)); if (k <= 0) continue; const q = op(i); fm.makeScale(1, 1, 1).multiplyScalar(1); fm.makeScale(.10 * k * (1 + .5 * sm((t - 836) / 8)), .10 * k * (1 + .5 * sm((t - 836) / 8)), .10 * k * (1 + .5 * sm((t - 836) / 8))); fm.setPosition(q.x, q.y, q.z); OB.setMatrixAt(c++, fm); } OB.count = c; OB.instanceMatrix.needsUpdate = true; });
   for (let i = 0; i < ONB; i++) { const a = op(i), b = tg(i); ray(846, 902, t => [a, b, .034 * (1 + 2.5 * Math.exp(-(t - 846) / 5)) * (1 - sm((t - 884) / 18))]); }
