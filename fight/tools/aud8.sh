@@ -1,0 +1,1 @@
+S=${WORK:?set WORK to your scratch folder}; cd $S; FD=$S/s2f; . ./env6.sh; mkdir -p au6; for i in $(seq 0 6); do CHUNK=$((i*15)),$((i*15+15)) node s2f/film/render2.js $S/au6 0 1 320 180 audio >> aud6.log 2>&1; done; echo doneaudio >> aud6.log

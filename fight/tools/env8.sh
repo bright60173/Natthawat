@@ -1,0 +1,1 @@
+S=${WORK:?set WORK to your scratch folder}; F=${FD:-/workspace/Natthawat/fight}; L=lbkit; for f in lb1a lb1b lb1c lb1d lb1e; do [ -f $F/film/$f.js ] && L=$L,$f; done; export THREE=$S/three/package/build/three.min.js EP=cine,kazechar,asurachar,tourchar,arena,fightkit,inkkit,flow2,umbkit,$L,lb1

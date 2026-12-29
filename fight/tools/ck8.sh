@@ -1,0 +1,1 @@
+. /workspace/Natthawat/fight/tools/env8.sh; cd /workspace/Natthawat/fight/film && python3 mk8.py && for f in lb*.js; do node --check $f || exit 1; done; cd $S; timeout 118 node /workspace/Natthawat/fight/film/render2.js $S/x 0 1 160 90 check > chk8.txt 2>&1; cut -c1-1500 chk8.txt | tail -12

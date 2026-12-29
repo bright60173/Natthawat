@@ -1,0 +1,2 @@
+# kf.sh dir w h ticks...: hi-res frames on 2 workers
+S=${WORK:?set WORK to your scratch folder}; export THREE=$S/three/package/build/three.min.js EP=cine,tourchar,kingchar,kingsheet,toursheet; D=$1; w=$2; h=$3; shift 3; mkdir -p $D; A=("$@"); n=$(( (${#A[@]}+1)/2 )); for g in 0 1; do L=$(IFS=,; echo "${A[*]:$((g*n)):$n}"); [ -n "$L" ] && timeout 100 node /workspace/Natthawat/fight/film/render2.js $D 0 1 $w $h $L > $D/l$g.$w.txt 2>&1 & done; wait; grep -hE "ERR|Error" $D/l*.txt | sort | uniq -c
