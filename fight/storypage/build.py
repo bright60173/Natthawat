@@ -36,17 +36,16 @@ def dl(k): return ''.join(f'<dt>{a}</dt><dd>{x}</dd>' for a,x in zip(('เปิ
 def eps(L,n):
     o=''
     for k,(t,w,d,i,c,s) in enumerate(L,n):
-        st='<p class="st ok">โครงเคาะแล้ว รายละเอียดเป็นข้อเสนอ</p>' if s==1 else f'<p class="st">{"ข้อเสนอ รอเคาะ" if s==0 else s}</p>'
         im=f'<img src="img/k{i}.jpg" alt="" width="640" height="640" loading="lazy">' if i else ''
-        o+=f'<li id="e{k}"{f" class=pic style=--c:{c}" if i else ""}>{im}<div><h3><b>{k}</b>{t}</h3><p class="who">{w}</p><p>{D[k][0]}</p><dl>{dl(k)}</dl>{st}</div></li>'
+        o+=f'<li id="e{k}"{f" class=pic style=--c:{c}" if i else ""}>{im}<div><h3><b>{k}</b>{t}</h3><p class="who">{w}</p><p>{D[k][0]}</p><dl>{dl(k)}</dl></div></li>'
     return f'<ol start="{n}">{o}</ol>'
 S=[('เอสเทอร์','เวลา',1),('นักดาบควอนตัม','ดาบ',1),('อิกนาซิโอ','เถ้าถ่าน ตายในตอนที่ 10',1),('เวสปรา','พิษ กัดกินได้แม้แต่ท่าไม้ตาย',1),('ลีวาย','ทะเลลึก บีบศัตรูด้วยแรงดันใต้สมุทร',1),('ราอูล','อสูรร้อยร่าง แปลงเป็นสัตว์ร้าย',1),('การ์เร็ธ','เลือด ยิ่งเจ็บยิ่งแกร่ง',0),('เซราฟิน','ศูนย์สัมบูรณ์ แช่แข็งได้แม้แต่เสียง',0),('คาสเซียน','แม่เหล็ก ดึงเหล็กทั้งเมืองมาเป็นหมัด',0)]
-sages=''.join(f'<li><h3>{n}</h3><p>{p}</p>{"" if k else "<p class=st>ยังไม่ยืนยัน</p>"}</li>' for n,p,k in S)
-Q=['ตอนที่ 3: ให้ศึกกลางเมืองมาแทนตอนป่าหมอก ถูกตอนไหม','ตอนที่ 8, 10, 12, 13, 14: คู่สู้ของจันทราทั้ง 5 ตน','ตอนที่ 9: ให้เป็นคืนรอบกองไฟกับอิกนาซิโอ ดีไหม','ตอนที่ 16: ให้กราวิสกับวิเทรียสแก้มือกอร์โมตอนนี้เลย ดีไหม','ช่วงฝึก: ใครซ้อมกับปราชญ์คนไหน','ปราชญ์ 3 คนที่ยังไม่ยืนยัน: การ์เร็ธ เซราฟิน คาสเซียน']
+sages=''.join(f'<li><h3>{n}</h3><p>{p}</p></li>' for n,p,k in S)
+Q=['ตอนที่ 3: ศึกกลางเมืองมาแทนตอนป่าหมอก','ตอนที่ 8, 10, 12, 13, 14: คู่สู้ของจันทราเป็นไปตามที่เขียนไว้ในแต่ละตอน','ตอนที่ 9: เป็นคืนรอบกองไฟกับอิกนาซิโอ','ตอนที่ 16: กราวิสกับวิเทรียสแก้มือกอร์โม','ปราชญ์ครบ 9 คน รวมการ์เร็ธ เซราฟิน และคาสเซียน','ช่วงฝึกในตอนที่ 15: ใครซ้อมกับปราชญ์คนไหนปิดไว้ก่อน เพราะรายชื่อจะทำให้เดาคนทรยศได้']
 html=f'''<!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เนื้อเรื่องศึกสิบราชัน</title>
-<meta name="claude:search" content="โครงเรื่องภาคต่อศึกสิบราชัน เรียงเป็นตอนที่ 1 ถึง {len(A)+len(B)} แต่ละตอนแบ่งเป็นเปิดฉาก กลางเรื่อง จุดพลิก และจบตอน บอกว่าใครสู้กับใคร และข้อไหนเคาะแล้วหรือยังเป็นข้อเสนอ มีรายชื่อปราชญ์และเรื่องที่ยังต้องเลือก พื้นดำ ม่วง ภาพตัวละคร 3 มิติ story outline, episode guide">
+<meta name="claude:search" content="โครงเรื่องภาคต่อศึกสิบราชัน เรียงเป็นตอนที่ 1 ถึง {len(A)+len(B)} แต่ละตอนแบ่งเป็นเปิดฉาก กลางเรื่อง จุดพลิก และจบตอน บอกว่าใครสู้กับใคร มีรายชื่อปราชญ์และรายการข้อที่ผู้เขียนตัดสินให้ พื้นดำ ม่วง ภาพตัวละคร 3 มิติ story outline, episode guide">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Sarabun:wght@400;600&display=swap">
 <style>
 *{{box-sizing:border-box;min-width:0}}html{{scroll-padding-top:16px}}
@@ -70,20 +69,20 @@ ol,ul{{list-style:none;padding:0;margin-block:24px 0;display:grid;gap:14px}}
 @media(max-width:820px){{.rules ul,.sg ul{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media(max-width:600px){{header{{grid-template-columns:minmax(0,1fr)}}header img{{height:44vh}}.eps ol,.rules ul,.sg ul{{grid-template-columns:minmax(0,1fr)}}dl{{grid-template-columns:minmax(0,1fr);gap:2px}}dd{{margin-bottom:10px}}.pic{{grid-template-columns:minmax(0,1fr)}}.pic img{{height:auto;aspect-ratio:4/3;object-position:50% 35%}}}}
 </style></head><body>
-<header><img src="img/boss.jpg" alt="ท่านผู้นั้น เกราะเหล็กดำ ผ้าคลุมม่วง ตาสีขาว"><div><h1>เนื้อเรื่อง<wbr><span style="white-space:nowrap">ศึกสิบราชัน</span></h1><p>นักสู้ 8 คนที่ยังแค้นกัน ต้องร่วมมือล้มสิบราชันและท่านผู้นั้น โดยไม่รู้ว่าทัวร์นาเมนต์ที่ผ่านมาเป็นแผนของเขาตั้งแต่แรก</p><p>อยากแก้ตอนไหน บอกเลขตอนในแชทได้เลย ฉากย่อยในทุกตอนเป็นข้อเสนอที่ผมเพิ่งเขียน ตัวหนังสือสีเหลืองคือโครงที่ยังไม่เคาะ</p></div></header>
-<nav aria-label="หัวข้อ"><a href="#world">กฎของเรื่อง</a><a href="#first">ครึ่งแรก</a><a href="#second">ครึ่งหลัง</a><a href="#sages">ปราชญ์</a><a href="#todo">ที่ต้องเลือก</a></nav>
+<header><img src="img/boss.jpg" alt="ท่านผู้นั้น เกราะเหล็กดำ ผ้าคลุมม่วง ตาสีขาว"><div><h1>เนื้อเรื่อง<wbr><span style="white-space:nowrap">ศึกสิบราชัน</span></h1><p>นักสู้ 8 คนที่ยังแค้นกัน ต้องร่วมมือล้มสิบราชันและท่านผู้นั้น โดยไม่รู้ว่าทัวร์นาเมนต์ที่ผ่านมาเป็นแผนของเขาตั้งแต่แรก</p><p>อยากแก้ตอนไหน บอกเลขตอนในแชทได้เลย ตอนนี้ตัดสินครบทุกข้อแล้ว แต่ยังเปลี่ยนได้ทุกจุด</p></div></header>
+<nav aria-label="หัวข้อ"><a href="#world">กฎของเรื่อง</a><a href="#first">ครึ่งแรก</a><a href="#second">ครึ่งหลัง</a><a href="#sages">ปราชญ์</a><a href="#todo">ที่ตัดสินให้</a></nav>
 <nav class="go" aria-label="ไปที่ตอน">{''.join(f'<a href="#e{k}" aria-label="ตอนที่ {k}">{k}</a>' for k in range(1,len(A)+len(B)+1))}</nav>
 <section class="rules" id="world"><h2>กฎของเรื่อง</h2><ul>
 <li><h3>เสาหิน 9 ต้น</h3><p>เป็นหมุดยึดกฎของโลกเดิม ปราชญ์เฝ้าคนละต้น ฝ่ายร้ายต้องหักเสาถึงจะเขียนกฎใหม่ได้</p></li>
 <li><h3>อธรรม</h3><p>คนที่รับพลังจากท่านผู้นั้นจนไม่ใช่คนอีกต่อไป เสียความทรงจำ อิสระ และความรู้สึก ยกเว้นสิบราชันกับยอดฝีมือบางตน</p></li>
 <li><h3>แผนของท่านผู้นั้น</h3><p>เขาแค่อยากเป็นพระเจ้า จึงจัดทัวร์นาเมนต์ให้คนที่ฆ่าเขาได้ฆ่ากันเอง แล้วจะกลืน 8 พลังที่เขาไม่ได้สร้าง</p></li>
-<li><h3>คนดูรู้ก่อนตัวละคร</h3><p>ทิ้งเบาะแสทีละนิด เช่น รอยบากในดวงตายักษ์สว่างหนึ่งช่องทุกครั้งที่มีนักสู้ถึง<span style="white-space:nowrap">แรงค์ S</span></p><p class="st">ตัวอย่างเบาะแสรอเคาะ</p></li>
+<li><h3>คนดูรู้ก่อนตัวละคร</h3><p>ทิ้งเบาะแสทีละนิด เช่น รอยบากในดวงตายักษ์สว่างหนึ่งช่องทุกครั้งที่มีนักสู้ถึง<span style="white-space:nowrap">แรงค์ S</span></p></li>
 <li><h3>ราชันมาทีละตน</h3><p>ไม่รีบ มีตอนอื่นคั่น บางตอนราชันบุก บางตอนฝ่ายดีเป็นคนบุก</p></li>
 <li><h3>เรื่องที่ปิดไว้ให้ลุ้น</h3><p>ปราชญ์คนไหนทรยศ ทรยศเพราะอะไร และใครเป็นคนฟาดปิดฉาก</p></li>
 </ul></section>
 <section class="eps" id="first"><h2>ครึ่งแรก: จากคู่แค้นเป็นทีม</h2><p class="lead">ตอนที่ 3 ถึง 6 ส่งคู่ที่เคยเจอกันรอบแรกของทัวร์นาเมนต์ออกไปทำภารกิจด้วยกัน</p>{eps(A,1)}</section>
 <section class="eps" id="second"><h2>ครึ่งหลัง: เสียทุกอย่างแล้วเอาคืน</h2><p class="lead">ศึกตะวันทุกตนมีปราชญ์ร่วมสู้ แต่ยังไม่บอกชื่อ เพราะจะเดาคนทรยศได้</p>{eps(B,len(A)+1)}</section>
 <section class="sg" id="sages"><h2>ปราชญ์ทั้งเก้า</h2><ul>{sages}</ul></section>
-<section class="todo" id="todo"><h2>ที่ยังต้องเลือก</h2><ul>{''.join(f'<li>{q}</li>' for q in Q)}</ul></section>
+<section class="todo" id="todo"><h2>เรื่องที่ Claude ตัดสินให้</h2><ul>{''.join(f'<li>{q}</li>' for q in Q)}</ul></section>
 </body></html>'''
 open('storypage/index.html','w').write(html)
