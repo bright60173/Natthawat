@@ -1,5 +1,6 @@
 # รันจากโฟลเดอร์ fight: python3 storypage/build.py
 from PIL import Image
+import sys; sys.path.insert(0,'storypage'); from detail import D
 b=Image.open('kings/boss.jpg').convert('RGB'); b.crop((1345,20,1998,888)).save('storypage/img/boss.jpg',quality=88)
 for i in range(1,11): Image.open(f'kingspage/img/k{i}.jpg').convert('RGB').resize((640,640)).save(f'storypage/img/k{i}.jpg',quality=84)
 
@@ -13,7 +14,7 @@ A=[
 ('เฝ้าเสาหินต้นแรก','กราวิส + วิเทรียส','กอร์โม นักล่าเสาหิน เดินมาคนเดียว แตะร่างกระจกทีเดียวแตกหมด หารอยร้าวของกราวิสไม่เจอ แต่อ้อมไปหักเสาได้สำเร็จ ทีมแพ้เป็นครั้งแรก ท่าคู่คือเลนส์หลุมดำ',0,'','เสาต้นแรกหักเคาะแล้ว ฉากยังเป็นข้อเสนอ'),
 ('พักและซ้อม','นักสู้ + ปราชญ์','กลับปราสาทบนฟ้า ซ้อมกับปราชญ์ ทีมเริ่มคุยกันได้',0,'',0),
 ('กริมัลดีบุก','อิโซลด์','ราชันตนแรกที่คนดูได้เห็น เขาเสียลูกไปและเจอลูกได้แค่ในฝัน เลยอยากให้ทั้งโลกเป็นฝัน อิโซลด์ใช้โซ่วิญญาณยึดตัวเองไว้กับความจริง',10,'#cf9aff','อดีตเคาะแล้ว คู่สู้ยังไม่เคาะ'),
-('ตอนคั่น','ยังไม่กำหนด','เว้นจังหวะก่อนราชันตนต่อไป ยังไม่มีเนื้อเรื่อง',0,'',0),
+('คืนรอบกองไฟ','นักสู้ทั้ง 8 + อิกนาซิโอ','เว้นจังหวะก่อนราชันตนต่อไป ยังไม่มีเนื้อเรื่อง',0,'',0),
 ('เทมเพสต์บุก แล้วบาสติออนตกลงมา','ฮายาเตะ + กราวิส','ลากเทมเพสต์ลงไปสู้ใต้ดินจนชนะแบบหมดแรง ทันใดนั้นบาสติออนตกจากฟ้าเหมือนดาวตก อิกนาซิโอเผาตัวเองเรียกกองทัพเถ้าถ่วงเวลาให้ทีมหนี แล้วตายถาวร',9,'#ffe45a','บาสติออนโผล่และอิกนาซิโอตายเคาะแล้ว คู่สู้เทมเพสต์ยังไม่เคาะ'),
 ]
 B=[
@@ -22,7 +23,7 @@ B=[
 ('บุกป่าซิลวานัส','อุมบรา','เขาเห็นมนุษย์เผาป่า เลยอยากได้โลกที่ไม่มีมนุษย์ อุมบราเหมาะที่สุด เพราะเงาไม่มีชีวิตให้ดูด',7,'#8dff6a','ลำดับและอดีตเคาะแล้ว คู่สู้ยังไม่เคาะ'),
 ('ลูเซียนบุก ปราสาทแตก','กาลสูญ + วิเทรียส','อดีตช่างตีดาบของฝ่ายดีที่อาวุธถูกใช้ฆ่าคนเมืองตัวเอง ระหว่างสู้มีปราชญ์คนหนึ่งเปิดประตูให้ศัตรู ปราสาทบนฟ้าแตก ทีมกระจัดกระจาย',6,'#9fc0ff','ลำดับ อดีต และการทรยศเคาะแล้ว คู่สู้ยังไม่เคาะ'),
 ('แยกกันฝึก','นักสู้ + ปราชญ์','คลิปสั้นซ้อมกับปราชญ์ แล้วข้ามไปหลายเดือน เดรเวนขอพลังเพิ่มจนร่างแตกในช่วงนี้',0,'',1),
-('กลับมารวมตัว','นักสู้ทั้ง 8','ทุกคนมาในชุดใหม่ พลังใหม่เก็บไว้เฉลยตอนสู้จริง',0,'',1),
+('กลับมารวมตัว แก้มือกอร์โม','กราวิส + วิเทรียส แล้วครบทั้ง 8','',0,'','การรวมตัวในชุดใหม่และกอร์โมแพ้คู่นี้เคาะแล้ว ให้อยู่ตอนนี้เป็นข้อเสนอ'),
 ('เซปารัส','กาลสูญ + อิโซลด์ + ปราชญ์ 1','ฆาตกรที่ถูกโยนเข้าคุกระหว่างมิติ แล้วเรียนรู้วิธีฉีกคุกออกมาฆ่าผู้คุม',5,'#cf9aff',1),
 ('โซลาริส','วิเทรียส + อุมบรา + ปราชญ์ 1','วีรบุรุษที่คนกราบไหว้ เผาทั้งเมืองเพราะมีคนเดียวโกหกเขา แล้วเรียกว่าการชำระล้าง',4,'#ffe28a',1),
 ('บาสติออน ศึกล้างแค้น','ฮายาเตะ + กราวิส + ปราชญ์ 1','แชมป์ทัวร์นาเมนต์รุ่นก่อน ฆ่าอาจารย์และศิษย์ร่วมสำนักทุกคนเพื่อพิสูจน์ว่าอยู่บนสุด',3,'#8fb8ff',1),
@@ -31,20 +32,21 @@ B=[
 ('ท่านผู้นั้น','นักสู้ทั้ง 8 + ปราชญ์ที่ยังรอด','ปราชญ์ทรยศหมดประโยชน์แล้วถูกเขากำจัดทิ้ง ทุกคนส่งต่อพลังกันทีละคนจนถึงคนสุดท้าย แล้วฟาดครั้งเดียวจบ',0,'',1),
 ('ภาพสุดท้าย','นักสู้ทั้ง 8','ทั้ง 8 คนเป็นปราชญ์รุ่นใหม่ สร้างปราสาทขึ้นใหม่ เด็กคนหนึ่งวางมือบนเสาหิน แล้วทั้ง 8 กลับไปประจันหน้ากันในสนามเดิม คราวนี้สู้กันสนุกๆ ตัดจบตอนพุ่งเข้าใส่กัน',0,'',1),
 ]
+def dl(k): return ''.join(f'<dt>{a}</dt><dd>{x}</dd>' for a,x in zip(('เปิดฉาก','กลางเรื่อง','จุดพลิก','จบตอน'),D[k][1:]))
 def eps(L,n):
     o=''
     for k,(t,w,d,i,c,s) in enumerate(L,n):
-        st='<p class="st ok">เคาะแล้ว</p>' if s==1 else f'<p class="st">{"ข้อเสนอ รอเคาะ" if s==0 else s}</p>'
+        st='<p class="st ok">โครงเคาะแล้ว รายละเอียดเป็นข้อเสนอ</p>' if s==1 else f'<p class="st">{"ข้อเสนอ รอเคาะ" if s==0 else s}</p>'
         im=f'<img src="img/k{i}.jpg" alt="" width="640" height="640" loading="lazy">' if i else ''
-        o+=f'<li id="e{k}"{f" class=pic style=--c:{c}" if i else ""}>{im}<div><h3><b>{k}</b>{t}</h3><p class="who">{w}</p><p>{d}</p>{st}</div></li>'
+        o+=f'<li id="e{k}"{f" class=pic style=--c:{c}" if i else ""}>{im}<div><h3><b>{k}</b>{t}</h3><p class="who">{w}</p><p>{D[k][0]}</p><dl>{dl(k)}</dl>{st}</div></li>'
     return f'<ol start="{n}">{o}</ol>'
 S=[('เอสเทอร์','เวลา',1),('นักดาบควอนตัม','ดาบ',1),('อิกนาซิโอ','เถ้าถ่าน ตายในตอนที่ 10',1),('เวสปรา','พิษ กัดกินได้แม้แต่ท่าไม้ตาย',1),('ลีวาย','ทะเลลึก บีบศัตรูด้วยแรงดันใต้สมุทร',1),('ราอูล','อสูรร้อยร่าง แปลงเป็นสัตว์ร้าย',1),('การ์เร็ธ','เลือด ยิ่งเจ็บยิ่งแกร่ง',0),('เซราฟิน','ศูนย์สัมบูรณ์ แช่แข็งได้แม้แต่เสียง',0),('คาสเซียน','แม่เหล็ก ดึงเหล็กทั้งเมืองมาเป็นหมัด',0)]
 sages=''.join(f'<li><h3>{n}</h3><p>{p}</p>{"" if k else "<p class=st>ยังไม่ยืนยัน</p>"}</li>' for n,p,k in S)
-Q=['ตอนที่ 3: ให้ศึกกลางเมืองมาแทนตอนป่าหมอก ถูกตอนไหม','ตอนที่ 8, 10, 12, 13, 14: คู่สู้ของจันทราทั้ง 5 ตน','ตอนที่ 9: ตอนคั่นจะเล่าอะไร','กอร์โมแพ้ให้กราวิสกับวิเทรียสแน่แล้ว แต่ยังไม่รู้ว่าอยู่ตอนไหน','ช่วงฝึก: ใครซ้อมกับปราชญ์คนไหน','ปราชญ์ 3 คนที่ยังไม่ยืนยัน: การ์เร็ธ เซราฟิน คาสเซียน']
+Q=['ตอนที่ 3: ให้ศึกกลางเมืองมาแทนตอนป่าหมอก ถูกตอนไหม','ตอนที่ 8, 10, 12, 13, 14: คู่สู้ของจันทราทั้ง 5 ตน','ตอนที่ 9: ให้เป็นคืนรอบกองไฟกับอิกนาซิโอ ดีไหม','ตอนที่ 16: ให้กราวิสกับวิเทรียสแก้มือกอร์โมตอนนี้เลย ดีไหม','ช่วงฝึก: ใครซ้อมกับปราชญ์คนไหน','ปราชญ์ 3 คนที่ยังไม่ยืนยัน: การ์เร็ธ เซราฟิน คาสเซียน']
 html=f'''<!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เนื้อเรื่องศึกสิบราชัน</title>
-<meta name="claude:search" content="โครงเรื่องภาคต่อศึกสิบราชัน เรียงเป็นตอนที่ 1 ถึง {len(A)+len(B)} บอกว่าใครสู้กับใคร เกิดอะไรขึ้น และข้อไหนเคาะแล้วหรือยังเป็นข้อเสนอ มีรายชื่อปราชญ์และเรื่องที่ยังต้องเลือก พื้นดำ ม่วง ภาพตัวละคร 3 มิติ story outline, episode guide">
+<meta name="claude:search" content="โครงเรื่องภาคต่อศึกสิบราชัน เรียงเป็นตอนที่ 1 ถึง {len(A)+len(B)} แต่ละตอนแบ่งเป็นเปิดฉาก กลางเรื่อง จุดพลิก และจบตอน บอกว่าใครสู้กับใคร และข้อไหนเคาะแล้วหรือยังเป็นข้อเสนอ มีรายชื่อปราชญ์และเรื่องที่ยังต้องเลือก พื้นดำ ม่วง ภาพตัวละคร 3 มิติ story outline, episode guide">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Sarabun:wght@400;600&display=swap">
 <style>
 *{{box-sizing:border-box;min-width:0}}html{{scroll-padding-top:16px}}
@@ -54,23 +56,23 @@ header{{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);backgr
 header img{{width:100%;height:min(78vh,620px);object-fit:cover;object-position:50% 30%}}
 header div{{padding:28px max(5vw,16px)}}h1{{font-size:clamp(34px,5.4vw,52px)}}header p{{margin-top:14px;max-width:46ch}}
 nav{{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:#1d1531}}
-nav a{{flex:none;color:#fff;padding:9px 14px;min-height:44px;font-weight:600;text-decoration:none}}a:focus-visible{{outline:3px solid #fff;outline-offset:-3px}}
+nav a{{flex:none;color:#fff;padding:9px 14px;min-height:44px;font-weight:600;text-decoration:none}}.go{{flex-wrap:wrap;gap:4px;padding-top:0}}.go a{{background:#33255a;width:46px;padding:9px 0;text-align:center}}a:focus-visible{{outline:3px solid #fff;outline-offset:-3px}}
 section{{padding:44px max(5vw,16px)}}section>*{{max-width:1240px;margin-inline:auto}}h2{{font-size:clamp(28px,4.5vw,40px)}}.lead{{padding-top:8px;color:#cfc8dd}}.lead,.rules p{{text-wrap:pretty}}
 ol,ul{{list-style:none;padding:0;margin-block:24px 0;display:grid;gap:14px}}
-.eps ol{{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.eps ol{{gap:18px}}dl{{margin:16px 0 0;display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px 14px}}dt{{font-weight:600;color:var(--c,#b79bff)}}dd{{margin:0}}.eps li>div{{max-width:860px}}
 .eps li{{background:#191425;padding:20px 22px}}.eps h3{{font-size:23px;display:flex;gap:12px}}.eps h3 b{{flex:none;color:var(--c,#b79bff)}}
 .who{{font-weight:600;color:var(--c,#b79bff);margin:4px 0 8px}}
-.pic{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);padding:0!important;align-items:center}}.pic img{{width:100%;height:100%;object-fit:cover}}.pic div{{padding:22px 26px;max-width:680px}}.pic h3{{font-size:28px}}
-#e7,#e9,#e11{{grid-column:1/-1}}
+.pic{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);padding:0!important;align-items:center}}.pic img{{width:100%;height:100%;object-fit:cover}}.pic div{{padding:22px 26px;max-width:860px}}.pic h3{{font-size:28px}}
 .st{{margin-top:10px;font-size:15px;color:#ffcf5e;font-weight:600}}.ok{{color:#a49cb5;font-weight:400}}
 .rules{{background:#3b2a63}}.rules ul{{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}.rules h3{{font-size:22px;margin-bottom:6px}}
 .sg ul{{grid-template-columns:repeat(3,minmax(0,1fr))}}.sg li{{border-top:2px solid #59428f;padding-top:12px}}.sg h3{{font-size:21px}}
 .todo{{background:#ffcf5e;color:#1a1300}}.todo ul{{gap:0}}.todo li{{padding:12px 0;border-top:1px solid #1a130055;font-weight:600}}.todo .lead{{color:inherit}}
 @media(max-width:820px){{.rules ul,.sg ul{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media(max-width:600px){{header{{grid-template-columns:minmax(0,1fr)}}header img{{height:44vh}}.eps ol,.rules ul,.sg ul{{grid-template-columns:minmax(0,1fr)}}.pic{{grid-template-columns:minmax(0,1fr)}}.pic img{{height:auto;aspect-ratio:4/3;object-position:50% 35%}}}}
+@media(max-width:600px){{header{{grid-template-columns:minmax(0,1fr)}}header img{{height:44vh}}.eps ol,.rules ul,.sg ul{{grid-template-columns:minmax(0,1fr)}}dl{{grid-template-columns:minmax(0,1fr);gap:2px}}dd{{margin-bottom:10px}}.pic{{grid-template-columns:minmax(0,1fr)}}.pic img{{height:auto;aspect-ratio:4/3;object-position:50% 35%}}}}
 </style></head><body>
-<header><img src="img/boss.jpg" alt="ท่านผู้นั้น เกราะเหล็กดำ ผ้าคลุมม่วง ตาสีขาว"><div><h1>เนื้อเรื่อง<wbr><span style="white-space:nowrap">ศึกสิบราชัน</span></h1><p>นักสู้ 8 คนที่ยังแค้นกัน ต้องร่วมมือล้มสิบราชันและท่านผู้นั้น โดยไม่รู้ว่าทัวร์นาเมนต์ที่ผ่านมาเป็นแผนของเขาตั้งแต่แรก</p><p>อยากแก้ตอนไหน บอกเลขตอนในแชทได้เลย ตัวหนังสือสีเหลืองคือส่วนที่ยังไม่เคาะ</p></div></header>
+<header><img src="img/boss.jpg" alt="ท่านผู้นั้น เกราะเหล็กดำ ผ้าคลุมม่วง ตาสีขาว"><div><h1>เนื้อเรื่อง<wbr><span style="white-space:nowrap">ศึกสิบราชัน</span></h1><p>นักสู้ 8 คนที่ยังแค้นกัน ต้องร่วมมือล้มสิบราชันและท่านผู้นั้น โดยไม่รู้ว่าทัวร์นาเมนต์ที่ผ่านมาเป็นแผนของเขาตั้งแต่แรก</p><p>อยากแก้ตอนไหน บอกเลขตอนในแชทได้เลย ฉากย่อยในทุกตอนเป็นข้อเสนอที่ผมเพิ่งเขียน ตัวหนังสือสีเหลืองคือโครงที่ยังไม่เคาะ</p></div></header>
 <nav aria-label="หัวข้อ"><a href="#world">กฎของเรื่อง</a><a href="#first">ครึ่งแรก</a><a href="#second">ครึ่งหลัง</a><a href="#sages">ปราชญ์</a><a href="#todo">ที่ต้องเลือก</a></nav>
+<nav class="go" aria-label="ไปที่ตอน">{''.join(f'<a href="#e{k}" aria-label="ตอนที่ {k}">{k}</a>' for k in range(1,len(A)+len(B)+1))}</nav>
 <section class="rules" id="world"><h2>กฎของเรื่อง</h2><ul>
 <li><h3>เสาหิน 9 ต้น</h3><p>เป็นหมุดยึดกฎของโลกเดิม ปราชญ์เฝ้าคนละต้น ฝ่ายร้ายต้องหักเสาถึงจะเขียนกฎใหม่ได้</p></li>
 <li><h3>อธรรม</h3><p>คนที่รับพลังจากท่านผู้นั้นจนไม่ใช่คนอีกต่อไป เสียความทรงจำ อิสระ และความรู้สึก ยกเว้นสิบราชันกับยอดฝีมือบางตน</p></li>
