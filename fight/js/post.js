@@ -22,8 +22,8 @@ class Post {
   }
   size(w, h, ms) {
     if (!this.ok) return; if (this.rt) { this.rt.dispose(); this.d.forEach(r => r.dispose()); this.o.forEach(r => r.dispose()); }
-    const o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, stencilBuffer: false }, od = Object.assign({ depthBuffer: false }, o);
-    this.rt = ms ? new THREE.WebGLMultisampleRenderTarget(w, h, o) : new THREE.WebGLRenderTarget(w, h, o); this.d = []; this.o = []; for (let i = 1; i <= 5; i++) { const a = Math.max(2, w >> i), b = Math.max(2, h >> i); this.d.push(new THREE.WebGLRenderTarget(a, b, od)); this.o.push(new THREE.WebGLRenderTarget(a, b, od)); }
+    const o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, stencilBuffer: false }, od = Object.assign({ depthBuffer: false }, o), os = Object.assign({}, o, { stencilBuffer: true }); // stencil on: three r128 then stores 24-bit depth in place of 16
+    this.rt = ms ? new THREE.WebGLMultisampleRenderTarget(w, h, os) : new THREE.WebGLRenderTarget(w, h, os); this.d = []; this.o = []; for (let i = 1; i <= 5; i++) { const a = Math.max(2, w >> i), b = Math.max(2, h >> i); this.d.push(new THREE.WebGLRenderTarget(a, b, od)); this.o.push(new THREE.WebGLRenderTarget(a, b, od)); }
     if (!this.tested) { this.tested = 1; this.ren.setRenderTarget(this.rt); const g = this.ren.getContext(); this.ok = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; this.ren.setRenderTarget(null); }
   }
   pass(m, rt) { this.q.material = m; this.ren.setRenderTarget(rt); this.ren.render(this.sc, this.cam); }

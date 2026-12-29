@@ -1,5 +1,5 @@
 # ks.sh out.png w h t1 t2 ... : king sheet ticks, split over 4 workers
-S=${WORK:?set WORK to your scratch folder}; export THREE=$S/three/package/build/three.min.js EP=cine,tourchar,kingchar,kingsheet,toursheet; o=$1; w=$2; h=$3; shift 3; D=$S/ks_$(basename $o .png); rm -rf $D; mkdir -p $D; A=("$@"); n=$(( (${#A[@]}+3)/4 ))
+S=${WORK:?set WORK to your scratch folder}; export THREE=$S/three/package/build/three.min.js EP=${KEP:-cine,tourchar,kingchar,kingsheet,toursheet}; o=$1; w=$2; h=$3; shift 3; D=$S/ks_$(basename $o .png); rm -rf $D; mkdir -p $D; A=("$@"); n=$(( (${#A[@]}+3)/4 ))
 for g in 0 1 2 3; do L=$(IFS=,; echo "${A[*]:$((g*n)):$n}"); [ -n "$L" ] && { timeout 170 node /workspace/Natthawat/fight/film/render2.js $D 0 1 $w $h $L > $D/l$g.txt 2>&1 & }; done; wait; grep -hE "ERR|Error" $D/l*.txt | cut -c1-500 | sort | uniq -c
 python3 - $o $D ${COLS:-5} "$@" <<'P'
 import sys
