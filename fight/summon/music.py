@@ -1,5 +1,6 @@
 # Score, sounds and voices of the summons: python3 music.py out_dir -> cmusic.wav, cvoice.wav, cmix.wav. 140 BPM, 67 bars. No beat until he is alone: he does not need one.
 import json
+from scipy.ndimage import uniform_filter1d
 src=open('../prologue/music.py').read(); te=open('../teaser/music.py').read(); qu=open('../quarrel/music.py').read()
 exec(src[:src.index('b=lambda x:x*BAR')].replace('END=82.5','END=6892/60')); b=lambda x:x*BAR
 F=lambda x,f: b(x)+f/60
@@ -82,7 +83,8 @@ for i,x in enumerate(P):
     for c,(sm,dl,g) in enumerate(((-7.1,.021,.20),(-4.8,.034,.18),(-2.2,.047,.15),(3.1,.058,.09),(5.0,.071,.07),(-9.0,.083,.17))): y=np.roll(shift(s,sm),int(dl*SR)); y[:int(dl*SR)]=0; (L.__iadd__(y*g*(1.5 if c%2 else .5)),Rr.__iadd__(y*g*(.5 if c%2 else 1.5)))
     V[j:j+n]+=(L+Rr)[:n]*.5; V2[j:j+n,0]+=L[:n]; V2[j:j+n,1]+=Rr[:n]; sb=filt(np.abs(s),9,'low')*np.sin(2*np.pi*37*np.arange(len(s))/SR); V2[j:j+n]+=(sb[:n]*2.0)[:,None]
 V2=V2+.24*verb(V2,3.6,3400)*1.5
-a=np.abs(V); w=int(.09*SR); a=np.convolve(a,np.ones(w)/w,'same'); a=np.clip(a/.07,0,1); w=int(.25*SR); a=np.convolve(a,np.ones(w)/w,'same')
+box=lambda a,w: uniform_filter1d(a,w,mode='constant')
+a=np.abs(V); w=int(.09*SR); a=box(a,w); a=np.clip(a/.07,0,1); w=int(.25*SR); a=box(a,w)
 M/=np.abs(M).max()/1.6; M=np.tanh(M*.95); full=M*.80; mix=full*(1-.62*a)[:,None]+V2*.95; mix=np.tanh(mix*1.05); mix/=np.abs(mix).max()/.93; e=env(N,.01,.8)[:,None]
 for n,x in(('cmusic',full),('cvoice',V2),('cmix',mix)): wavfile.write(f'{O}/{n}.wav',SR,(np.clip(x*e,-1,1)*32767).astype(np.int16))
 for i in range(0,67,2):
