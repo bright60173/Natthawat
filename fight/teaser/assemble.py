@@ -17,6 +17,6 @@ if miss: sys.exit(1)
 R=json.load(open(S+'/tcap/list.json')); cmd=['ffmpeg','-v','error','-y','-framerate','60','-i',D+'/f%05d.jpg']; fc='[0:v]scale=1920:1080:in_range=full:out_range=tv,format=yuv420p[v0]'
 for n,r in enumerate(R):
     cmd+=['-loop','1','-framerate','60','-t',f"{r['b']-r['a']:.3f}",'-i',f"{S}/tcap/c{r['i']:02d}.png"]; d=r['b']-r['a']; o=min(.14,d/4)
-    fc+=f";[{n+1}:v]format=rgba,fade=t=in:st=0:d={o:.3f}:alpha=1,fade=t=out:st={d-o:.3f}:d={o:.3f}:alpha=1,setpts=PTS+{r['a']:.3f}/TB[c{n}];[v{n}][c{n}]overlay=0:{760 if r['big'] else 812}:eof_action=pass[v{n+1}]"
+    fc+=f";[{n+1}:v]format=rgba,fade=t=in:st=0:d={o:.3f}:alpha=1,fade=t=out:st={d-o:.3f}:d={o:.3f}:alpha=1,setpts=PTS+{r['a']:.3f}/TB[c{n}];[v{n}][c{n}]overlay=0:{410 if n==len(R)-1 else 760 if r['big'] else 812}:eof_action=pass[v{n+1}]"
 cmd+=['-i',S+'/pro/tmix.wav','-filter_complex',fc,'-map',f'[v{len(R)}]','-map',f'{len(R)+1}:a','-c:v','libx264','-preset','veryfast','-crf','21','-maxrate','9M','-bufsize','18M','-pix_fmt','yuv420p','-color_range','tv','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(N/60),O]
 subprocess.run(cmd,check=True); print(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,r_frame_rate,duration,nb_frames','-of','csv',O],capture_output=True,text=True).stdout)
