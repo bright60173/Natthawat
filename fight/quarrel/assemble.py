@@ -18,6 +18,7 @@ if __name__=='__main__':
         if not os.path.exists(p): miss.append(t); continue
         os.symlink(p,q)
     print('missing',len(miss),miss[:12])
+    for t in(3422,3626): os.remove(f'{D}/f{t:05d}.jpg'); Image.blend(Image.open(src(t-1)),Image.open(src(t+1)),.5).save(f'{D}/f{t:05d}.jpg',quality=95)   # the shell of a blow crosses the lens for one frame
     if miss: sys.exit(1)
     with ProcessPoolExecutor(4) as X: list(X.map(back,Bk,chunksize=8))
     R=json.load(open(S+'/qcap/list.json')); cmd=['ffmpeg','-v','error','-y','-framerate','60','-i',D+'/f%05d.jpg']; fc='[0:v]scale=1920:1080:in_range=full:out_range=tv,format=yuv420p[v0]'
