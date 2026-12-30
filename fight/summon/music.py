@@ -79,8 +79,8 @@ for i,x in enumerate(P):
     if k!='k0':
         s+={'k3':.5,'k1':.35,'k4':.1}[k]*filt(s,200,'low'); s=np.tanh(s*1.2)*.85; V[j:j+n]+=s[:n]; V2[j:j+n,0]+=s[:n]*min(1,1-p); V2[j:j+n,1]+=s[:n]*min(1,1+p); continue
     # Demius: a quiet voice in front, a heavy one under it, and the ten behind them
-    lo=shift(s,-5); de=shift(s,-12); front=np.tanh(filt(s,2,'high')*1.0)*.62; heavy=nrm(lo,.17)*.75+nrm(filt(de,420,'low'),.12)*.65; L=front+np.tanh(heavy*1.3)*.62; Rr=L.copy()
-    for c,(sm,dl,g) in enumerate(((-7.1,.021,.20),(-4.8,.034,.18),(-2.2,.047,.15),(3.1,.058,.09),(5.0,.071,.07),(-9.0,.083,.17))): y=np.roll(shift(s,sm),int(dl*SR)); y[:int(dl*SR)]=0; (L.__iadd__(y*g*(1.5 if c%2 else .5)),Rr.__iadd__(y*g*(.5 if c%2 else 1.5)))
+    lo=shift(s,-5); de=shift(s,-12); front=np.tanh(filt(s,2,'high')*1.0)*.80; heavy=nrm(lo,.17)*.75+nrm(filt(de,420,'low'),.12)*.65; L=front+np.tanh(heavy*1.3)*.50; Rr=L.copy()
+    for c,(sm,dl,g) in enumerate(((-7.1,.021,.20),(-4.8,.034,.18),(-2.2,.047,.15),(3.1,.058,.09),(5.0,.071,.07),(-9.0,.083,.17))): y=np.roll(shift(s,sm),int(dl*SR)); y[:int(dl*SR)]=0; (L.__iadd__(y*g*.8*(1.5 if c%2 else .5)),Rr.__iadd__(y*g*.8*(.5 if c%2 else 1.5)))
     V[j:j+n]+=(L+Rr)[:n]*.5; V2[j:j+n,0]+=L[:n]; V2[j:j+n,1]+=Rr[:n]; sb=filt(np.abs(s),9,'low')*np.sin(2*np.pi*37*np.arange(len(s))/SR); V2[j:j+n]+=(sb[:n]*2.0)[:,None]
 V2=V2+.24*verb(V2,3.6,3400)*1.5
 box=lambda a,w: uniform_filter1d(a,w,mode='constant')
