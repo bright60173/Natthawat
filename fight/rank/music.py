@@ -98,7 +98,7 @@ put('keys',b(71.2),chime(62),.30); put('keys',b(71.2),chime(63),.16); put('fx',b
 for x,m in((69,74),(69.5,69),(70,70),(70.5,65),(73.9,74),(74.2,69),(74.5,70)): put('keys',b(x),bell(m,3),.16)
 put('drums',b(74.7),boom(4),.95); put('bass',b(74.7),braam(26,3.4),.55); put('keys',b(74.7),dong(38,6),.5); put('choir',b(74.7),choir([38,50,57,62,65,69],b(.7),'o',.03,1.5,5),.6)
 # ---- mix
-m=src[src.index("bus['choir']+=.55"):src.index("gap=int(")].replace('((23,10),(40,4))','((8.6,2.4),(11.9,1.5),(14.3,3.9),(21.2,2.7),(27.4,1.2),(30.2,2.1),(38,8),(47,5.5))'); exec(m)
+m=src[src.index("bus['choir']+=.55"):src.index("gap=int(")].replace('((23,10),(40,4))','((8.6,2),(11.9,2),(14.3,4),(21.2,3),(27.4,1),(30.2,2),(38,8),(46.9,6))'); exec(m)
 q0,q1=int(b(62.35)*SR)-600,int(b(62.35)*SR); M[q0:q1]*=np.linspace(1,.2,q1-q0)[:,None]
 # ---- voices, one file for each line
 P=json.load(open('timeline.json'))['voice']; V=np.zeros(N); VERB=np.zeros((N,2))
