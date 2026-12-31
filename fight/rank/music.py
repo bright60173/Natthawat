@@ -84,7 +84,7 @@ drone(53.2,55.3,(26,38),.36,220,.4,.02); put('choir',b(53.9),choir([50,57,62,66,
 for i in range(20): put('drums',b(54.05)+i*b(1.2)/20,taiko(),.22+.03*i)
 x=b(55.3); put('drums',x,boom(4),1.25); put('fx',x,thunder(3),.8); put('bass',x,braam(26,3.5),.6); put('choir',x,choir([50,57,62,66,69,74,78],b(2.0),'a',.02,2,5),.80)
 for i in range(4): x=F(55.3,19+i*10); hitb(0,x*60,1.0); put('fx',x,zap(.4),.4,(-1)**i*.5); put('drums',x,boom(1.5),.7)
-pad([62,66,69,74],(57.4,60.6),.26); put('keys',b(57.4),bell(74,3),.2); put('keys',b(58.4),bell(78,3),.18); put('keys',b(59.4),bell(81,3),.18)
+pad([50,57,62,66,69,74],(56.8,60.7),.62); drone(56.8,60.7,(38,45),.34,300,1,.8); put('keys',b(57.4),bell(74,3),.2); put('keys',b(58.4),bell(78,3),.18); put('keys',b(59.4),bell(81,3),.18)
 pad([49,50,56],(60.5,62.2),.34); put('fx',b(60.7),filt(rev(b(1.0)),1800,'low'),.5); put('drums',b(61.72),boom(2),.7); put('keys',b(61.72),chime(69),.25)
 # ---- 62.35-67.7  off
 x=b(62.35); put('fx',x,filt(clap(),1600,'high'),.9); put('drums',x+.03,boom(4),1.2)
