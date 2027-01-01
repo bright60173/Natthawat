@@ -1,0 +1,74 @@
+<title>เปลวเพลิงไร้นาม</title>
+<meta name="claude:search" content="นิยายแฟนตาซีแอ็คชันภาษาไทยสามภาค เล่าด้วยมุมมองบุคคลที่สาม เรื่องเด็กหนุ่มไร้ตราที่ในตัวมีเปลวเพลิงสีดำและลูกบาศก์จากนอกฟ้า หน้าอ่านนิยายมีสารบัญ ปรับขนาดตัวอักษร และเปลี่ยนตอนด้วยปุ่มถัดไป อาณาจักรอัสตรา">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Noto+Serif+Thai:wght@400;600&display=swap">
+<style>
+/* Layout: a reading column on ash-grey paper; one chapter at a time, contents list as the front page. */
+:root{--bg:#e9e7e6;--surface:#f4f2f1;--fg:#1f1b1d;--muted:#6b6468;--line:#cfcac9;--accent:#b3321c;--accent-ink:#ffffff;
+--head:'Kanit','Noto Sans Thai',sans-serif;--body:'Noto Serif Thai','Noto Serif',Georgia,serif;--fs:19px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121014;--surface:#1b181d;--fg:#e8e3df;--muted:#9a9296;--line:#322d34;--accent:#ff7a48;--accent-ink:#1a0f0a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121014;--surface:#1b181d;--fg:#e8e3df;--muted:#9a9296;--line:#322d34;--accent:#ff7a48;--accent-ink:#1a0f0a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:40rem;margin:0 auto;padding-block:24px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font-family:var(--head)}
+header.top a{color:var(--muted);text-decoration:none;font-size:14px}
+.tools{display:flex;gap:6px}
+.tools button,.nav button{font-family:var(--head);font-size:14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer}
+.tools button:focus-visible,.nav button:focus-visible,a:focus-visible,.row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.1;margin:36px 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 28px;font-size:.95rem;line-height:1.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tab{font-family:var(--head);font-size:14px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bookname{font-family:var(--head);font-size:1.25rem;font-weight:500;margin:22px 0 10px}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:2.4rem 1fr;gap:12px;align-items:baseline;padding:13px 4px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .n{font-family:var(--head);color:var(--accent);font-variant-numeric:tabular-nums}
+.row .t{font-family:var(--head);font-weight:500}
+.row .p{display:block;font-family:var(--body);font-size:.8rem;color:var(--muted);margin-top:2px}
+.soon{color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:18px;line-height:1.7;font-size:.95rem}
+.resume{display:inline-block;margin:0 0 20px;font-family:var(--head);font-size:14px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+article .kicker{font-family:var(--head);color:var(--accent);font-size:.85rem;letter-spacing:.08em;margin-top:34px}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,6.5vw,2.3rem);line-height:1.25;margin:6px 0 4px;text-wrap:balance}
+article .place{color:var(--muted);font-size:.9rem;margin:0 0 30px}
+article p.t{font-size:var(--fs);line-height:2;margin:0 0 .9em;text-indent:1.6em;overflow-wrap:anywhere}
+article p.t:first-of-type{text-indent:0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.nav button[disabled]{opacity:.35;cursor:default}
+.nav .mid{flex:1;text-align:center}
+@media (max-width:420px){.nav button{padding:8px 10px}}
+@media (prefers-reduced-motion:no-preference){article{animation:in .25s ease-out}@keyframes in{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+<div class="wrap" id="app"></div>
+<script>
+const BOOKS=/*DATA*/[];
+const $=s=>document.querySelector(s);let fs=19,theme='';
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+fs=+ld('astra-fs')||19;
+function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px')}
+function applyTheme(){if(theme)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme')}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function header(home){return `<header class="top"><a href="#" id="home">${home?'อาณาจักรอัสตรา':'← สารบัญ'}</a><div class="tools"><button id="fm" aria-label="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร">A+</button><button id="th" aria-label="สลับโหมดสว่างมืด">สว่าง/มืด</button></div></header>`}
+function bindTools(){const a=$('#fm'),b=$('#fp'),c=$('#th');a.onclick=()=>{fs=Math.max(15,fs-1);sv('astra-fs',fs);applyFs()};b.onclick=()=>{fs=Math.min(28,fs+1);sv('astra-fs',fs);applyFs()};c.onclick=()=>{const dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);theme=dark?'light':'dark';applyTheme()}}
+let curBook=1;
+function home(){
+  const last=ld('astra-last');
+  let h=header(true)+`<h1>เปลวเพลิงไร้นาม</h1><p class="sub">นิยายสามภาค เรื่องของเรน เด็กหนุ่มผู้ไม่มีตรา และของที่ซ่อนอยู่ในเปลวไฟสีดำของเขา</p>`;
+  const lm=last&&last.match(/^b(\d)c(\d+)$/);if(lm){const bk=BOOKS[+lm[1]-1],c=bk&&bk.ch[+lm[2]-1];if(c)h+=`<a class="resume" href="#${last}">อ่านต่อ ภาค ${lm[1]} ตอนที่ ${lm[2]} ${esc(c.t)}</a>`}
+  h+=`<div class="tabs" role="tablist">`+BOOKS.map(b=>`<button class="tab" role="tab" data-b="${b.n}" aria-selected="${b.n===curBook}">${b.label}${b.ch.length?'':' (กำลังเขียน)'}</button>`).join('')+`</div>`;
+  const bk=BOOKS[curBook-1];h+=`<div class="bookname">${bk.name}</div>`;
+  if(bk.ch.length){h+=`<nav class="list">`+bk.ch.map((c,i)=>`<a class="row" href="#b${bk.n}c${i+1}"><span class="n">${i+1}</span><span class="t">${esc(c.t)}<span class="p">${esc(c.p)}</span></span></a>`).join('')+`</nav>`}
+  else h+=`<div class="soon">ภาคนี้ยังอยู่ระหว่างการเขียน เมื่อเสร็จแล้วตอนต่าง ๆ จะขึ้นที่นี่</div>`;
+  $('#app').innerHTML=h;bindTools();document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{curBook=+t.dataset.b;home()});window.scrollTo(0,0)
+}
+function chapter(b,c){
+  const bk=BOOKS[b-1],ch=bk&&bk.ch[c-1];if(!ch)return home();sv('astra-last',`b${b}c${c}`);
+  const prev=c>1?`#b${b}c${c-1}`:'',next=c<bk.ch.length?`#b${b}c${c+1}`:'';
+  $('#app').innerHTML=header(false)+`<article><div class="kicker">${bk.label} · ตอนที่ ${c}</div><h2>${esc(ch.t)}</h2><p class="place">${esc(ch.p)}</p>${ch.x.map(p=>`<p class="t">${esc(p)}</p>`).join('')}</article><div class="nav"><button id="pv" ${prev?'':'disabled'}>← ก่อนหน้า</button><button class="mid" id="ix">สารบัญ</button><button id="nx" ${next?'':'disabled'}>ถัดไป →</button></div>`;
+  bindTools();curBook=b;if(prev)$('#pv').onclick=()=>location.hash=prev;if(next)$('#nx').onclick=()=>location.hash=next;$('#ix').onclick=()=>location.hash='';window.scrollTo(0,0)
+}
+function route(){const m=location.hash.match(/^#b(\d)c(\d+)$/);if(m)chapter(+m[1],+m[2]);else home()}
+addEventListener('hashchange',route);applyFs();route();
+</script>
